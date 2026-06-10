@@ -1,0 +1,50 @@
+[
+  {
+    "id": "INV-001",
+    "invoiceNum": "253326865-001",
+    "vendor": "Octank Equipment Rentals (North America), Inc.",
+    "vendorNormalized": "OCTANK_EQUIPMENT",
+    "siteId": "GC-682",
+    "date": "2025-09-22",
+    "status": "COMPLETED",
+    "total": 385.61,
+    "custResp": "1",
+    "rule": 1,
+    "errorCondition": "Possible Customer Responsible Based on Description of Issue Found",
+    "keyword": "ISSUE",
+    "workOrder": "-",
+    "glCodes": ["COGS Install / Enhancement-Material"],
+    "description": "PARTS: Crown, Panel Aero, Fill Cap, GFCI...\nLABOR: Brandon Welborn, 1.00 hr, Labor-Repair\n\nISSUE: CUSTOMER DAMAGE AND CLEANING\n\nCAUSE: Crown of machine broken, fill cap missing, GFI covered in grease and prongs missing\nCORRECTION: Replace crown, fill cap, and GFI. Cleaning charge for grease.",
+    "lineItems": [
+      { "type": "material", "description": "Crown", "amount": 45.00 },
+      { "type": "material", "description": "Panel Aero", "amount": 28.50 },
+      { "type": "material", "description": "Fill Cap", "amount": 12.00 },
+      { "type": "material", "description": "GFCI", "amount": 18.50 },
+      { "type": "labor", "description": "Brandon Welborn, 1.00 hr, Labor-Repair", "amount": 175.00 },
+      { "type": "other", "description": "Cleaning charge", "amount": 106.61 }
+    ],
+    "confidenceScore": 0.95
+  },
+  {
+    "id": "INV-004",
+    "invoiceNum": "7454",
+    "vendor": "Subtech HVAC",
+    "vendorNormalized": "SUBTECH_HVAC",
+    "siteId": "DENNYS-7802",
+    "date": "2025-08-05",
+    "status": "PENDING",
+    "total": 840.00,
+    "custResp": "-",
+    "rule": 3,
+    "errorCondition": "Invoice Description Contains \"Revised\" — May Be a Duplicate of a Prior Invoice",
+    "keyword": "Revised",
+    "workOrder": "111079",
+    "glCodes": ["COGS Install / Enhancement-Material", "COGS Install / Enhancement-Labor"],
+    "description": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588\nRevised Invoice — See original invoice #7389 for reference.\nEnhancement-Material: Pre and post survey, chemically cleaning condensers\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers",
+    "lineItems": [
+      { "type": "material", "description": "Pre and post survey, chemically cleaning condensers", "amount": 420.00 },
+      { "type": "labor", "description": "Installed two door sweeps, removed and installed two door closers", "amount": 420.00 }
+    ],
+    "confidenceScore": 0.91
+  }
+]

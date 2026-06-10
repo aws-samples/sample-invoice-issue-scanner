@@ -1,0 +1,13 @@
+[
+  { "id": "HIST-001", "invoiceNum": "7698", "date": "2025-09-12", "amount": 1245.00, "status": "PENDING APPROVAL", "workOrder": "116165", "vendor": "Subtech HVAC", "siteId": "BRED-1", "descPreview": "Excessive water dripping from unit..." },
+  { "id": "HIST-002", "invoiceNum": "7697", "date": "2025-09-08", "amount": 1975.00, "status": "COMPLETE", "workOrder": "116165", "vendor": "Subtech HVAC", "siteId": "BRED-1", "descPreview": "Excessive water dripping from unit..." },
+  { "id": "HIST-003", "invoiceNum": "7455", "date": "2025-08-05", "amount": 840.00, "status": "COMPLETE", "workOrder": "111079", "vendor": "Subtech HVAC", "siteId": "DENNYS-7802", "descPreview": "Make: CARRIER condenser cleaning..." },
+  { "id": "HIST-004", "invoiceNum": "7389", "date": "2025-07-22", "amount": 840.00, "status": "PAID", "workOrder": "111079", "vendor": "Subtech HVAC", "siteId": "DENNYS-7802", "descPreview": "Make: CARRIER Model: 50TC-D08..." },
+  { "id": "HIST-005", "invoiceNum": "7301", "date": "2025-07-10", "amount": 1120.00, "status": "PAID", "workOrder": "108342", "vendor": "Subtech HVAC", "siteId": "BRED-1", "descPreview": "Condenser cleaning and inspection..." },
+  { "id": "HIST-006", "invoiceNum": "7198", "date": "2025-06-28", "amount": 650.00, "status": "PAID", "workOrder": "106799", "vendor": "Subtech HVAC", "siteId": "BRED-1", "descPreview": "Thermostat calibration..." },
+  { "id": "HIST-007", "invoiceNum": "6135", "date": "2025-03-04", "amount": 3821.00, "status": "COMPLETE", "workOrder": "86341", "vendor": "Subtech HVAC", "siteId": "POOG-1001", "descPreview": "Enhancement-Material: Pre and post survey..." },
+  { "id": "HIST-008", "invoiceNum": "6130", "date": "2025-03-03", "amount": 3921.00, "status": "PENDING", "workOrder": "86341", "vendor": "Subtech HVAC", "siteId": "POOG-1001", "descPreview": "Enhancement-Material: Pre and post survey..." },
+  { "id": "HIST-009", "invoiceNum": "253326865-001", "date": "2025-09-22", "amount": 385.61, "status": "COMPLETE", "workOrder": "-", "vendor": "Octank Equipment Rentals", "siteId": "GC-682", "descPreview": "ISSUE: CUSTOMER DAMAGE AND CLEANING" },
+  { "id": "HIST-010", "invoiceNum": "PM-9164", "date": "2025-10-10", "amount": 2650.00, "status": "COMPLETE", "workOrder": "WO-44210", "vendor": "Pinnacle Mechanical", "siteId": "LAKE-2200", "descPreview": "RTU #3 not cooling. Compressor #2 locked rotor..." },
+  { "id": "HIST-011", "invoiceNum": "PM-9281", "date": "2025-10-10", "amount": 2650.00, "status": "PENDING", "workOrder": "WO-44210", "vendor": "Pinnacle Mechanical", "siteId": "LAKE-2200", "descPreview": "Revised Invoice — RTU #3 compressor replacement..." }
+]

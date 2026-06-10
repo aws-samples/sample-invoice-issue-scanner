@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "EXC-001",
+      "invoiceNum": "8821",
+      "vendorRaw": "SubTech HVAC Refrigeration",
+      "date": "2025-10-14",
+      "amount": 2140.00,
+      "failureReason": "Unknown Vendor"
+    },
+    {
+      "id": "EXC-002",
+      "invoiceNum": "8834",
+      "vendorRaw": "(unreadable)",
+      "date": "2025-10-15",
+      "amount": null,
+      "failureReason": "OCR Failed"
+    },
+    {
+      "id": "EXC-003",
+      "invoiceNum": "8839",
+      "vendorRaw": "Subtech HVAC",
+      "date": "2025-10-15",
+      "amount": 960.00,
+      "failureReason": "Missing Work Order"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  Invoice Review System — AI-Powered Duplicate Detection.
+  Provisions Aurora Serverless v2 (pgvector), Lambda API, API Gateway,
+  S3 + CloudFront static site, and VPC networking.
+
+# ==============================================================================
+# Parameters
+# ==============================================================================
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC to deploy Lambda and Aurora into
+
+  SubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Private subnets (at least 2 AZs) for Aurora and Lambda
+
+  DatabaseName:
+    Type: String
+    Default: invoices
+    Description: PostgreSQL database name
+
+  MinACU:
+    Type: Number
+    Default: 0.5
+    Description: Aurora Serverless v2 minimum capacity (ACU)
+    MinValue: 0.5
+    MaxValue: 128
+
+  MaxACU:
+    Type: Number
+    Default: 2
+    Description: Aurora Serverless v2 maximum capacity (ACU)
+    MinValue: 0.5
+    MaxValue: 128
+
+  LambdaCodeS3Bucket:
+    Type: String
+    Description: S3 bucket containing the Lambda deployment packages (function.zip and layer.zip)
+
+  LambdaCodeS3KeyFunction:
+    Type: String
+    Default: inv-mgmt/function.zip
+    Description: S3 key for the Lambda function zip
+
+  LambdaCodeS3KeyLayer:
+    Type: String
+    Default: inv-mgmt/layer.zip
+    Description: S3 key for the Lambda Layer zip
+
+  FrontendS3Key:
+    Type: String
+    Default: ""
+    Description: (Optional) S3 key prefix for pre-built UI assets. Leave empty to upload manually after deploy.
+
+# ==============================================================================
+# Resources
+# ==============================================================================
+Resources:
+
+  # --- Security Group (shared by Lambda, Aurora, VPC Endpoints) ---
+  SharedSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Shared SG for inv-mgmt Lambda, Aurora, and VPC Endpoints
+      VpcId: !Ref VpcId
+      Tags:
+        - Key: Name
+          Value: inv-mgmt-shared-sg
+
+  SharedSGSelfIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !Ref SharedSecurityGroup
+      IpProtocol: -1
+      SourceSecurityGroupId: !Ref SharedSecurityGroup
+      Description: Allow all traffic between members of this SG
+
+  # --- Secrets Manager (DB credentials) ---
+  DBSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: inv-mgmt-db-creds
+      Description: Aurora credentials for Invoice Review System
+      GenerateSecretString:
+        SecretStringTemplate: '{"username": "invadmin"}'
+        GenerateStringKey: password
+        PasswordLength: 32
+        ExcludePunctuation: true
+
+  # --- Aurora Serverless v2 ---
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnets for inv-mgmt Aurora cluster
+      SubnetIds: !Ref SubnetIds
+
+  AuroraCluster:
+    Type: AWS::RDS::DBCluster
+    DependsOn: DBSecret
+    Properties:
+      DBClusterIdentifier: inv-mgmt-cluster
+      Engine: aurora-postgresql
+      EngineVersion: "16.4"
+      DatabaseName: !Ref DatabaseName
+      MasterUsername: !Sub '{{resolve:secretsmanager:${DBSecret}:SecretString:username}}'
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${DBSecret}:SecretString:password}}'
+      ServerlessV2ScalingConfiguration:
+        MinCapacity: !Ref MinACU
+        MaxCapacity: !Ref MaxACU
+      DBSubnetGroupName: !Ref DBSubnetGroup
+      VpcSecurityGroupIds:
+        - !Ref SharedSecurityGroup
+      StorageEncrypted: true
+      EnableHttpEndpoint: true
+      DeletionProtection: false
+
+  AuroraInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: inv-mgmt-instance-1
+      DBClusterIdentifier: !Ref AuroraCluster
+      DBInstanceClass: db.serverless
+      Engine: aurora-postgresql
+      PubliclyAccessible: false
+
+  # --- VPC Endpoints (Bedrock + Secrets Manager) ---
+  BedrockVPCEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref VpcId
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.bedrock-runtime
+      VpcEndpointType: Interface
+      SubnetIds: !Ref SubnetIds
+      SecurityGroupIds:
+        - !Ref SharedSecurityGroup
+      PrivateDnsEnabled: true
+
+  SecretsManagerVPCEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      VpcId: !Ref VpcId
+      ServiceName: !Sub com.amazonaws.${AWS::Region}.secretsmanager
+      VpcEndpointType: Interface
+      SubnetIds: !Ref SubnetIds
+      SecurityGroupIds:
+        - !Ref SharedSecurityGroup
+      PrivateDnsEnabled: true
+
+  # --- IAM Role for Lambda ---
+  LambdaExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: inv-mgmt-api-lambda-role
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+      Policies:
+        - PolicyName: inv-mgmt-api-permissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                  - bedrock:InvokeModelWithResponseStream
+                Resource:
+                  - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/amazon.titan-embed-text-v2:0
+                  - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/us.anthropic.claude-sonnet-4-5-20250929-v1:0
+              - Effect: Allow
+                Action:
+                  - secretsmanager:GetSecretValue
+                Resource: !Ref DBSecret
+
+  # --- Lambda Layer (dependencies) ---
+  LambdaLayer:
+    Type: AWS::Lambda::LayerVersion
+    Properties:
+      LayerName: inv-mgmt-api-deps
+      Description: Dependencies for inv-mgmt-api (FastAPI, Mangum, psycopg2)
+      Content:
+        S3Bucket: !Ref LambdaCodeS3Bucket
+        S3Key: !Ref LambdaCodeS3KeyLayer
+      CompatibleRuntimes:
+        - python3.12
+
+  # --- Lambda Function ---
+  LambdaFunction:
+    Type: AWS::Lambda::Function
+    DependsOn:
+      - AuroraInstance
+      - BedrockVPCEndpoint
+      - SecretsManagerVPCEndpoint
+    Properties:
+      FunctionName: inv-mgmt-api
+      Runtime: python3.12
+      Handler: api_handler.handler
+      MemorySize: 1024
+      Timeout: 60
+      Role: !GetAtt LambdaExecutionRole.Arn
+      Code:
+        S3Bucket: !Ref LambdaCodeS3Bucket
+        S3Key: !Ref LambdaCodeS3KeyFunction
+      Layers:
+        - !Ref LambdaLayer
+      VpcConfig:
+        SecurityGroupIds:
+          - !Ref SharedSecurityGroup
+        SubnetIds: !Ref SubnetIds
+      Environment:
+        Variables:
+          AURORA_SECRET_ARN: !Ref DBSecret
+          AURORA_CLUSTER_ENDPOINT: !GetAtt AuroraCluster.Endpoint.Address
+          AURORA_PORT: !GetAtt AuroraCluster.Endpoint.Port
+          AURORA_DATABASE: !Ref DatabaseName
+          AWS_REGION_NAME: !Ref AWS::Region
+      Architectures:
+        - x86_64
+
+  # --- API Gateway (HTTP API) ---
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: inv-mgmt-api
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+        AllowHeaders:
+          - '*'
+        MaxAge: 86400
+
+  HttpApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt LambdaFunction.Arn
+      PayloadFormatVersion: '2.0'
+
+  HttpApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: $default
+      Target: !Sub integrations/${HttpApiIntegration}
+
+  HttpApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+
+  LambdaApiGatewayPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref LambdaFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*
+
+  # --- S3 Bucket (Frontend) ---
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub inv-mgmt-frontend-${AWS::AccountId}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt FrontendBucket.Arn
+              - !Sub ${FrontendBucket.Arn}/*
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+          - Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub ${FrontendBucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${CloudFrontDistribution}
+
+  # --- CloudFront Distribution ---
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: inv-mgmt-frontend-oac
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  CloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        Origins:
+          - Id: S3Origin
+            DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            OriginAccessControlId: !Ref CloudFrontOAC
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+        DefaultCacheBehavior:
+          TargetOriginId: S3Origin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+          CachedMethods:
+            - GET
+            - HEAD
+          ForwardedValues:
+            QueryString: false
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+          MinimumProtocolVersion: TLSv1.2_2021
+        PriceClass: PriceClass_100
+        HttpVersion: http2
+
+# ==============================================================================
+# Outputs
+# ==============================================================================
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+
+  CloudFrontUrl:
+    Description: CloudFront distribution URL (frontend)
+    Value: !Sub https://${CloudFrontDistribution.DomainName}
+
+  CloudFrontDistributionId:
+    Description: CloudFront distribution ID (for cache invalidation)
+    Value: !Ref CloudFrontDistribution
+
+  AuroraClusterEndpoint:
+    Description: Aurora cluster endpoint for database connections
+    Value: !GetAtt AuroraCluster.Endpoint.Address
+
+  AuroraClusterPort:
+    Description: Aurora cluster port
+    Value: !GetAtt AuroraCluster.Endpoint.Port
+
+  SecretArn:
+    Description: Secrets Manager ARN for DB credentials
+    Value: !Ref DBSecret
+
+  LambdaFunctionArn:
+    Description: Lambda function ARN
+    Value: !GetAtt LambdaFunction.Arn
+
+  FrontendBucketName:
+    Description: S3 bucket name for frontend assets
+    Value: !Ref FrontendBucket
+
+  SecurityGroupId:
+    Description: Shared security group ID
+    Value: !Ref SharedSecurityGroup

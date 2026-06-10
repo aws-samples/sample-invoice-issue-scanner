@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "totalProcessed": 142,
+    "passedQualityGate": 134,
+    "failedQualityGate": 8,
+    "inManualReview": 3,
+    "lastRunDate": "2025-10-15T06:00:00Z",
+    "lastRunStatus": "Complete"
+  },
+  "runHistory": [
+    { "date": "2025-10-15", "batch": 142, "passed": 134, "failed": 8, "flagged": 12, "status": "Complete" },
+    { "date": "2025-10-14", "batch": 128, "passed": 126, "failed": 2, "flagged": 9, "status": "Complete" },
+    { "date": "2025-10-13", "batch": 135, "passed": 135, "failed": 0, "flagged": 7, "status": "Complete" },
+    { "date": "2025-10-12", "batch": 119, "passed": 117, "failed": 2, "flagged": 5, "status": "Complete" },
+    { "date": "2025-10-11", "batch": 141, "passed": 138, "failed": 3, "flagged": 11, "status": "Complete" }
+  ]
+}

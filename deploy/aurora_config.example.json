@@ -1,0 +1,9 @@
+{
+  "cluster_endpoint": "YOUR-CLUSTER.cluster-XXXXX.us-west-2.rds.amazonaws.com",
+  "port": 5432,
+  "database": "invoices",
+  "secret_arn": "arn:aws:secretsmanager:us-west-2:ACCOUNT_ID:secret:inv-mgmt-db-creds-XXXXXX",
+  "cluster_arn": "arn:aws:rds:us-west-2:ACCOUNT_ID:cluster:inv-mgmt-cluster",
+  "cluster_id": "inv-mgmt-cluster",
+  "region": "us-west-2"
+}

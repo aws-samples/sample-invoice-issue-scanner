@@ -1,0 +1,114 @@
+{
+  "INV-002|INV-003": {
+    "rule": 2,
+    "matchReason": "Both invoices reference Work Order #86341",
+    "invoice1": {
+      "id": "INV-002",
+      "invoiceNum": "6130",
+      "vendor": "Subtech HVAC",
+      "siteId": "POOG-1001",
+      "date": "2025-03-03",
+      "status": "PENDING APPROVAL",
+      "total": 3921.00,
+      "workOrder": "86341",
+      "glCodes": ["COGS Install / Enhancement-Material", "COGS Install / Enhancement-Labor"],
+      "description": "Enhancement-Material: Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers"
+    },
+    "invoice2": {
+      "id": "INV-003",
+      "invoiceNum": "6135",
+      "vendor": "Subtech HVAC",
+      "siteId": "POOG-1001",
+      "date": "2025-03-04",
+      "status": "COMPLETE",
+      "total": 3821.00,
+      "workOrder": "86341",
+      "glCodes": ["COGS Install / Enhancement-Material", "COGS Install / Enhancement-Labor"],
+      "description": "Enhancement-Material: Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers"
+    }
+  },
+  "INV-005|INV-006": {
+    "rule": 4,
+    "matchReason": "Both invoices share the same Invoice Date (08/05/2025) and Amount ($840.00)",
+    "invoice1": {
+      "id": "INV-005",
+      "invoiceNum": "7455",
+      "vendor": "Subtech HVAC",
+      "siteId": "DENNYS-7802",
+      "date": "2025-08-05",
+      "status": "PENDING",
+      "total": 840.00,
+      "workOrder": "111079",
+      "glCodes": ["COGS Install / Enhancement-Material"],
+      "description": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588\nEnhancement-Material: Chemically cleaning condensers\nEnhancement-Labor: Cleaned condenser coils, checked refrigerant levels"
+    },
+    "invoice2": {
+      "id": "INV-006",
+      "invoiceNum": "7456",
+      "vendor": "Subtech HVAC",
+      "siteId": "DENNYS-7802",
+      "date": "2025-08-05",
+      "status": "COMPLETE",
+      "total": 840.00,
+      "workOrder": "111079",
+      "glCodes": ["COGS Install / Enhancement-Material"],
+      "description": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588\nEnhancement-Material: Chemically cleaning condensers\nEnhancement-Labor: Cleaned condenser coils, checked refrigerant levels"
+    }
+  },
+  "INV-013|INV-014": {
+    "rule": 4,
+    "matchReason": "Both invoices share the same Invoice Date (10/10/2025) and Amount ($2,650.00). Additionally, INV-013 contains the keyword \"Revised\" (Rule 3) and both show 94% AI semantic similarity (Rule 5).",
+    "invoice1": {
+      "id": "INV-013",
+      "invoiceNum": "PM-9281 (Revised)",
+      "vendor": "Pinnacle Mechanical Services",
+      "siteId": "LAKE-2200",
+      "date": "2025-10-10",
+      "status": "PENDING",
+      "total": 2650.00,
+      "workOrder": "WO-44210",
+      "glCodes": ["COGS Install Expense : Maintenance Expense - P3 HVAC Technology"],
+      "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744\nRevised Invoice — See original invoice #PM-9164 for reference.\nService Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted.\nRemoved and replaced compressor, contactor, and filter drier.\nEvacuated, pressure tested, and recharged system with R-410A.\nVerified subcooling and superheat within spec. Unit operational."
+    },
+    "invoice2": {
+      "id": "INV-014",
+      "invoiceNum": "PM-9164 (Original)",
+      "vendor": "Pinnacle Mechanical Services",
+      "siteId": "LAKE-2200",
+      "date": "2025-10-10",
+      "status": "COMPLETE",
+      "total": 2650.00,
+      "workOrder": "WO-44210",
+      "glCodes": ["COGS Install Expense : Maintenance Expense - P3 HVAC Technology"],
+      "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744\nService Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted.\nRemoved and replaced compressor, contactor, and filter drier.\nEvacuated, pressure tested, and recharged system with R-410A.\nVerified subcooling and superheat within spec. Unit operational."
+    }
+  },
+  "INV-014|INV-013": {
+    "rule": 4,
+    "matchReason": "Both invoices share the same Invoice Date (10/10/2025) and Amount ($2,650.00). Additionally, INV-013 contains the keyword \"Revised\" (Rule 3) and both show 94% AI semantic similarity (Rule 5).",
+    "invoice1": {
+      "id": "INV-014",
+      "invoiceNum": "PM-9164 (Original)",
+      "vendor": "Pinnacle Mechanical Services",
+      "siteId": "LAKE-2200",
+      "date": "2025-10-10",
+      "status": "COMPLETE",
+      "total": 2650.00,
+      "workOrder": "WO-44210",
+      "glCodes": ["COGS Install Expense : Maintenance Expense - P3 HVAC Technology"],
+      "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744\nService Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted.\nRemoved and replaced compressor, contactor, and filter drier.\nEvacuated, pressure tested, and recharged system with R-410A.\nVerified subcooling and superheat within spec. Unit operational."
+    },
+    "invoice2": {
+      "id": "INV-013",
+      "invoiceNum": "PM-9281 (Revised)",
+      "vendor": "Pinnacle Mechanical Services",
+      "siteId": "LAKE-2200",
+      "date": "2025-10-10",
+      "status": "PENDING",
+      "total": 2650.00,
+      "workOrder": "WO-44210",
+      "glCodes": ["COGS Install Expense : Maintenance Expense - P3 HVAC Technology"],
+      "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744\nRevised Invoice — See original invoice #PM-9164 for reference.\nService Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted.\nRemoved and replaced compressor, contactor, and filter drier.\nEvacuated, pressure tested, and recharged system with R-410A.\nVerified subcooling and superheat within spec. Unit operational."
+    }
+  }
+}

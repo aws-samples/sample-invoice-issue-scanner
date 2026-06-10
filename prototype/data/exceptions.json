@@ -1,0 +1,44 @@
+{
+  "EXC-001": {
+    "invoiceNum": "8821",
+    "failureReason": "Unknown Vendor",
+    "failureDetail": "\"SubTech HVAC Refrigeration\" does not match any canonical vendor ID. Closest match: SUBTECH_HVAC (85% confidence)",
+    "vendorRaw": "SubTech HVAC Refrigeration",
+    "vendorSuggested": "SUBTECH_HVAC",
+    "confidence": 0.72,
+    "date": "2025-10-14",
+    "amount": 2140.00,
+    "siteId": "PORR-1001",
+    "workOrder": "92841",
+    "glCodes": "COGS Install / Enhancement-Material",
+    "description": "Enhancement-Material: Pre and post survey, chemically cleaning condensers\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers"
+  },
+  "EXC-002": {
+    "invoiceNum": "8834",
+    "failureReason": "OCR Failed",
+    "failureDetail": "Tesseract OCR returned confidence below 30% threshold. Document may be a scanned image with low resolution or non-standard formatting.",
+    "vendorRaw": "(unreadable)",
+    "vendorSuggested": "",
+    "confidence": 0.12,
+    "date": "2025-10-15",
+    "amount": null,
+    "siteId": "",
+    "workOrder": "",
+    "glCodes": "",
+    "description": "(OCR extraction failed — manual entry required)"
+  },
+  "EXC-003": {
+    "invoiceNum": "8839",
+    "failureReason": "Missing Work Order",
+    "failureDetail": "No Work Order number could be extracted from invoice text. Required for Rule 2 duplicate detection.",
+    "vendorRaw": "Subtech HVAC",
+    "vendorSuggested": "SUBTECH_HVAC",
+    "confidence": 0.88,
+    "date": "2025-10-15",
+    "amount": 960.00,
+    "siteId": "BRED-1",
+    "workOrder": "",
+    "glCodes": "COGS Install / Enhancement-Labor",
+    "description": "Enhancement-Labor: Repaired compressor fan motor, tested system operation\nEnhancement-Material: Fan motor, capacitor, electrical connectors"
+  }
+}

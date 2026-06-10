@@ -1,0 +1,107 @@
+{
+  "INV-007|INV-008": {
+    "similarityScore": 0.92,
+    "overview": "Both invoices are from Subtech HVAC for site BRED-1 under Work Order #116165. They describe the same drain pan replacement using different wording. The second invoice was submitted 4 days later with fewer labor hours but a higher pan cost.",
+    "similarities": [
+      { "category": "Complaint", "description": "Excessive water dripping from HVAC unit", "invoice1Text": "Excessive water dripping from the unit. Water damage visible on ceiling tiles.", "invoice2Text": "BRED-1 water drip issue. Previous pan install showed signs of not draining fast enough." },
+      { "category": "Finding", "description": "Pan not draining / bulging", "invoice1Text": "Owner noticed bulging of pan previously installed.", "invoice2Text": "Previous pan wasn't pitched right -- standing water in corners." },
+      { "category": "Fix Applied", "description": "New 70x30 metal secondary drain pan installed", "invoice1Text": "Fabricated and installed new 70x30 metal secondary drain pan.", "invoice2Text": "Put in upgraded 70x30 stainless pan with better slope." },
+      { "category": "Materials", "description": "3/4\" PVC pipe, 90/45 elbows, insulation", "invoice1Text": "Ran new 3/4\" PVC primary drain line with 90-degree and 45-degree elbows.", "invoice2Text": "Re-ran the 3/4\" PVC drain -- added extra 45 elbow for better flow. Wrapped all pipe with insulation." },
+      { "category": "Result", "description": "Pan watertight, no active leaks", "invoice1Text": "Tested with 2 gallons water -- pan is watertight, draining properly, no active leaks.", "invoice2Text": "Poured water test, drains clean now. No leaks." }
+    ],
+    "differences": [
+      { "field": "Service Date", "invoice1": "09/08/2025", "invoice2": "09/12/2025" },
+      { "field": "Labor Hours", "invoice1": "7 hrs", "invoice2": "4 hrs" },
+      { "field": "Total", "invoice1": "$1,975.00", "invoice2": "$1,245.00" },
+      { "field": "Pan Cost", "invoice1": "$150.00", "invoice2": "$225.00" }
+    ],
+    "conclusion": "Both invoices address the same drain pan issue with the same solution. The differences in labor hours and pan cost suggest either a correction or a second billing for the same job. Recommend vendor clarification.",
+    "recommendation": "FLAG_FOR_REVIEW",
+    "inv1": {
+      "invoiceNum": "7697",
+      "vendor": "Subtech HVAC",
+      "siteId": "BRED-1",
+      "date": "2025-09-08",
+      "total": 1975.00,
+      "workOrder": "116165",
+      "labor": "7 hrs @ $140",
+      "tech": "7 hrs @ $80",
+      "pan": "$150.00",
+      "hardware": "$145.00",
+      "truck": "$140.00",
+      "description": "[Reason for Call]\nExcessive water dripping from the unit. Owner noticed bulging of pan previously installed. Water damage visible on ceiling tiles below unit.\n\n[Corrective Actions]\nRemoved old secondary drain pan (corroded, bulging at seams). Fabricated and installed new 70x30 metal secondary drain pan. Ran new 3/4\" PVC primary drain line with 90-degree and 45-degree elbows to nearest floor drain. Insulated all exposed piping to prevent condensation. Tested with 2 gallons water -- pan is watertight, draining properly, no active leaks. Replaced damaged ceiling tile."
+    },
+    "inv2": {
+      "invoiceNum": "7698",
+      "vendor": "Subtech HVAC",
+      "siteId": "BRED-1",
+      "date": "2025-09-12",
+      "total": 1245.00,
+      "workOrder": "116165",
+      "labor": "4 hrs @ $140",
+      "tech": "4 hrs @ $80",
+      "pan": "$225.00",
+      "hardware": "--",
+      "truck": "$140.00",
+      "description": "[Service Notes]\nReturn visit for BRED-1 water drip issue. Previous pan install showed signs of not draining fast enough -- standing water in corners.\n\n[Work Done]\nTook out drain pan from last week (wasn't pitched right). Put in upgraded 70x30 stainless pan with better slope. Re-ran the 3/4\" PVC drain -- added extra 45 elbow for better flow. Wrapped all pipe with insulation. Poured water test, drains clean now. No leaks."
+    }
+  },
+  "INV-013|INV-014": {
+    "similarityScore": 0.94,
+    "overview": "Both invoices are from Pinnacle Mechanical Services for site LAKE-2200 under Work Order #WO-44210. They describe the same RTU #3 compressor replacement using different wording but identical meaning. PM-9281 is marked as a \"Revised\" version of PM-9164.",
+    "similarities": [
+      { "category": "Complaint", "description": "RTU #3 not cooling" },
+      { "category": "Finding", "description": "Compressor #2 locked rotor, contactor pitted" },
+      { "category": "Fix Applied", "description": "Replaced compressor, contactor, and filter drier" },
+      { "category": "Materials", "description": "R-410A refrigerant, filter drier, contactor" },
+      { "category": "Result", "description": "System evacuated, pressure tested, recharged" }
+    ],
+    "differences": [
+      { "field": "Invoice Label", "invoice1": "PM-9281 (Revised)", "invoice2": "PM-9164 (Original)" },
+      { "field": "AP Status", "invoice1": "PENDING", "invoice2": "COMPLETE" },
+      { "field": "Total", "invoice1": "$2,650.00", "invoice2": "$2,650.00" },
+      { "field": "Wording", "invoice1": "Technician-style notes", "invoice2": "Formal service report" }
+    ],
+    "conclusion": "PM-9281 is a revised resubmission of PM-9164 with identical work scope and amount. The original (PM-9164) is already COMPLETE. If both are paid, AnyCompany pays $5,300 for $2,650 of work. Reject the duplicate or confirm the revised invoice replaces the original.",
+    "recommendation": "FLAG_FOR_REVIEW",
+    "inv1": {
+      "invoiceNum": "PM-9281", "date": "10/10/2025", "total": 2650.00,
+      "labor": "5 hrs @ $185", "tech": "5 hrs @ $95", "pan": "--", "hardware": "$250.00", "truck": "$150.00",
+      "description": "[Service Call]\nDispatched for RTU #3 no-cool complaint at LAKE-2200. Compressor #2 drawing locked rotor amps, contactor contacts worn/pitted.\n\n[Work Performed]\nPulled old compressor and contactor. Installed new Copeland scroll compressor, new DP contactor, and replaced liquid line filter drier. Triple-evacuated to 500 microns, charged with 12 lbs R-410A. Superheat 11F, subcooling 9F -- within mfg spec. Unit running normal at departure.\n\n[Revised Invoice -- see PM-9164]"
+    },
+    "inv2": {
+      "invoiceNum": "PM-9164", "date": "10/10/2025", "total": 2650.00,
+      "labor": "5 hrs @ $185", "tech": "5 hrs @ $95", "pan": "--", "hardware": "$250.00", "truck": "$150.00",
+      "description": "[Reason for Call]\nRooftop unit #3 is not providing cooling to the space. Site manager reports issue started 2 days ago.\n\n[Diagnosis]\nFound compressor #2 in locked rotor condition. Measured 68A on common terminal vs. rated 22A RLA. Contactor contacts severely pitted with visible arcing damage.\n\n[Corrective Actions]\nRemoved and replaced: compressor (Copeland ZP54), contactor (40A DP), and filter drier. Performed system evacuation, nitrogen pressure test at 400 PSI, and recharged with R-410A refrigerant. Final readings: subcooling 9F, superheat 11F. System operational."
+    }
+  },
+  "INV-014|INV-013": {
+    "similarityScore": 0.94,
+    "overview": "Both invoices are from Pinnacle Mechanical Services for site LAKE-2200 under Work Order #WO-44210. They describe the same RTU #3 compressor replacement using different wording but identical meaning. PM-9281 is marked as a \"Revised\" version of PM-9164.",
+    "similarities": [
+      { "category": "Complaint", "description": "RTU #3 not cooling" },
+      { "category": "Finding", "description": "Compressor #2 locked rotor, contactor pitted" },
+      { "category": "Fix Applied", "description": "Replaced compressor, contactor, and filter drier" },
+      { "category": "Materials", "description": "R-410A refrigerant, filter drier, contactor" },
+      { "category": "Result", "description": "System evacuated, pressure tested, recharged" }
+    ],
+    "differences": [
+      { "field": "Invoice Label", "invoice1": "PM-9164 (Original)", "invoice2": "PM-9281 (Revised)" },
+      { "field": "AP Status", "invoice1": "COMPLETE", "invoice2": "PENDING" },
+      { "field": "Total", "invoice1": "$2,650.00", "invoice2": "$2,650.00" },
+      { "field": "Wording", "invoice1": "Formal service report", "invoice2": "Technician-style notes" }
+    ],
+    "conclusion": "PM-9281 is a revised resubmission of PM-9164 with identical work scope and amount. The original (PM-9164) is already COMPLETE. If both are paid, AnyCompany pays $5,300 for $2,650 of work. Reject the duplicate or confirm the revised invoice replaces the original.",
+    "recommendation": "FLAG_FOR_REVIEW",
+    "inv1": {
+      "invoiceNum": "PM-9164", "date": "10/10/2025", "total": 2650.00,
+      "labor": "5 hrs @ $185", "tech": "5 hrs @ $95", "pan": "--", "hardware": "$250.00", "truck": "$150.00",
+      "description": "[Reason for Call]\nRooftop unit #3 is not providing cooling to the space. Site manager reports issue started 2 days ago.\n\n[Diagnosis]\nFound compressor #2 in locked rotor condition. Measured 68A on common terminal vs. rated 22A RLA. Contactor contacts severely pitted with visible arcing damage.\n\n[Corrective Actions]\nRemoved and replaced: compressor (Copeland ZP54), contactor (40A DP), and filter drier. Performed system evacuation, nitrogen pressure test at 400 PSI, and recharged with R-410A refrigerant. Final readings: subcooling 9F, superheat 11F. System operational."
+    },
+    "inv2": {
+      "invoiceNum": "PM-9281", "date": "10/10/2025", "total": 2650.00,
+      "labor": "5 hrs @ $185", "tech": "5 hrs @ $95", "pan": "--", "hardware": "$250.00", "truck": "$150.00",
+      "description": "[Service Call]\nDispatched for RTU #3 no-cool complaint at LAKE-2200. Compressor #2 drawing locked rotor amps, contactor contacts worn/pitted.\n\n[Work Performed]\nPulled old compressor and contactor. Installed new Copeland scroll compressor, new DP contactor, and replaced liquid line filter drier. Triple-evacuated to 500 microns, charged with 12 lbs R-410A. Superheat 11F, subcooling 9F -- within mfg spec. Unit running normal at departure.\n\n[Revised Invoice -- see PM-9164]"
+    }
+  }
+}

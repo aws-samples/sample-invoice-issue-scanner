@@ -1,0 +1,178 @@
+/* Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. */
+/* SPDX-License-Identifier: MIT-0 */
+
+@import "tailwindcss";
+
+/* Dark mode: class-based strategy (toggled via .dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Dark mode global overrides ─────────────────────────────────
+   Flips the entire app without per-page changes. These override
+   Tailwind's utility classes when .dark is on <html>.
+   ────────────────────────────────────────────────────────────── */
+
+/* Body base */
+.dark body {
+  background-color: #111827; /* gray-900 */
+  color: #d1d5db; /* gray-300 */
+}
+
+/* White cards & panels → gray-800 */
+.dark .bg-white {
+  background-color: #1f2937 !important;
+}
+
+/* Light gray backgrounds → darker */
+.dark .bg-gray-50 {
+  background-color: #111827 !important;
+}
+.dark .bg-gray-100 {
+  background-color: #1f2937 !important;
+}
+
+/* Borders */
+.dark .border-gray-200 {
+  border-color: #374151 !important;
+}
+.dark .border-gray-100 {
+  border-color: #1f2937 !important;
+}
+.dark .border-gray-300 {
+  border-color: #4b5563 !important;
+}
+
+/* Text */
+.dark .text-gray-900 {
+  color: #f3f4f6 !important;
+}
+.dark .text-gray-800 {
+  color: #e5e7eb !important;
+}
+.dark .text-gray-700 {
+  color: #d1d5db !important;
+}
+.dark .text-gray-600 {
+  color: #9ca3af !important;
+}
+.dark .text-gray-500 {
+  color: #6b7280 !important;
+}
+
+/* Headings in dark */
+.dark h1, .dark h2, .dark h3 {
+  color: #f9fafb;
+}
+
+/* Table header rows */
+.dark thead.bg-gray-50,
+.dark .bg-gray-50 th {
+  background-color: #1f2937 !important;
+}
+
+/* Status badges — colored backgrounds stay, just darken slightly */
+.dark .bg-red-50 { background-color: #451a1a !important; }
+.dark .bg-amber-50 { background-color: #451a03 !important; }
+.dark .bg-orange-50 { background-color: #431407 !important; }
+.dark .bg-purple-50 { background-color: #2e1065 !important; }
+.dark .bg-green-50 { background-color: #052e16 !important; }
+.dark .bg-blue-50 { background-color: #172554 !important; }
+.dark .bg-yellow-50 { background-color: #422006 !important; }
+
+/* Badge text — slightly brighter for contrast on dark badge bg */
+.dark .text-red-600 { color: #fca5a5 !important; }
+.dark .text-amber-600 { color: #fcd34d !important; }
+.dark .text-orange-600 { color: #fdba74 !important; }
+.dark .text-purple-600 { color: #c4b5fd !important; }
+
+/* Status pill overrides */
+.dark .bg-green-100 { background-color: #064e3b !important; }
+.dark .bg-yellow-100 { background-color: #422006 !important; }
+.dark .bg-blue-100 { background-color: #1e3a5f !important; }
+.dark .bg-amber-100 { background-color: #451a03 !important; }
+.dark .bg-red-100 { background-color: #451a1a !important; }
+.dark .bg-purple-100 { background-color: #2e1065 !important; }
+
+.dark .text-green-700 { color: #6ee7b7 !important; }
+.dark .text-yellow-700 { color: #fcd34d !important; }
+.dark .text-blue-700 { color: #93c5fd !important; }
+.dark .text-amber-700 { color: #fcd34d !important; }
+.dark .text-amber-800 { color: #fbbf24 !important; }
+.dark .text-red-700 { color: #fca5a5 !important; }
+.dark .text-purple-700 { color: #c4b5fd !important; }
+
+/* Hover row highlight */
+.dark .hover\:bg-blue-50:hover {
+  background-color: #172554 !important;
+}
+.dark .hover\:bg-gray-50:hover {
+  background-color: #1f2937 !important;
+}
+.dark .hover\:bg-gray-100:hover {
+  background-color: #374151 !important;
+}
+
+/* Form inputs */
+.dark input, .dark select, .dark textarea {
+  background-color: #1f2937;
+  border-color: #4b5563;
+  color: #e5e7eb;
+}
+.dark input::placeholder {
+  color: #6b7280;
+}
+
+/* Pre/code blocks */
+.dark pre {
+  color: #d1d5db;
+}
+
+/* Highlighted keyword (yellow mark) */
+.dark mark.bg-yellow-300 {
+  background-color: #854d0e !important;
+  color: #fef3c7 !important;
+}
+.dark .bg-yellow-100 {
+  background-color: #422006 !important;
+}
+
+/* Banner overrides for amber warning banners */
+.dark .bg-amber-50 {
+  background-color: #451a03 !important;
+}
+.dark .border-amber-200 {
+  border-color: #92400e !important;
+}
+
+/* Blue context banners */
+.dark .border-blue-200 {
+  border-color: #1e40af !important;
+}
+.dark .bg-blue-50 {
+  background-color: #172554 !important;
+}
+
+/* Similarity score banner overrides */
+.dark .border-red-200 { border-color: #991b1b !important; }
+.dark .border-amber-200 { border-color: #92400e !important; }
+.dark .border-green-200 { border-color: #166534 !important; }
+
+/* Scrollbar */
+.dark ::-webkit-scrollbar {
+  background: #1f2937;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+/* font-mono elements in dark (invoice numbers etc.) */
+.dark .font-mono {
+  color: #d1d5db;
+}

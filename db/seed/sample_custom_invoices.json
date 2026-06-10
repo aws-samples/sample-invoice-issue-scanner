@@ -1,0 +1,131 @@
+{
+  "_metadata": {
+    "description": "Sample custom invoices for testing the detection pipeline. These demonstrate how to add your own data and see it flagged by the AI similarity engine.",
+    "instructions": "Run: uv run python db/seed/load_custom_invoices.py",
+    "reset": "Run: uv run python db/seed/reset_custom_invoices.py"
+  },
+  "invoices": [
+    {
+      "invoice_id": "CUSTOM-001",
+      "invoice_num": "SC-2025-4401",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-11-05",
+      "service_date": "2025-11-04",
+      "amount": 1875.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["WO-55210"],
+      "gl_codes_distinct": ["COGS Install Expense : Maintenance Expense - P2 Mechanical"],
+      "description_raw": "Service Call: Walk-in cooler not maintaining temperature. Found evaporator fan motor seized. Replaced motor, wired new capacitor, verified amp draw. Checked refrigerant charge -- pressures normal. Unit holding 34F at departure.",
+      "description_cleaned": "Walk-in cooler not maintaining temp. Evaporator fan motor seized. Replaced motor and capacitor, verified amp draw within spec. Refrigerant charge normal. Unit holding 34F at departure.",
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "line_items": [
+        { "activity": "Labor", "description": "Fan motor diagnosis + replacement", "qty": 3, "rate": 140, "amount": 420.00 },
+        { "activity": "Material", "description": "Evaporator fan motor assembly", "qty": 1, "rate": 385, "amount": 385.00 },
+        { "activity": "Material", "description": "Run capacitor 25uF", "qty": 1, "rate": 45, "amount": 45.00 },
+        { "activity": "Tech", "description": "Technician time", "qty": 3, "rate": 80, "amount": 240.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 140, "amount": 140.00 }
+      ],
+      "labor_summary": { "total_labor_hours": 3, "total_tech_hours": 3, "labor_rate": 140.0, "tech_rate": 80.0 },
+      "materials": [
+        { "item": "Evaporator fan motor assembly", "unit_price": 385.0 },
+        { "item": "Run capacitor 25uF", "unit_price": 45.0 }
+      ],
+      "extraction_confidence": 0.94
+    },
+    {
+      "invoice_id": "CUSTOM-002",
+      "invoice_num": "SC-2025-4418",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-11-08",
+      "service_date": "2025-11-07",
+      "amount": 1650.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["WO-55210"],
+      "gl_codes_distinct": ["COGS Install Expense : Maintenance Expense - P2 Mechanical"],
+      "description_raw": "Return visit BRED-1 walk-in cooler. Customer reports temp climbing again. Inspected evaporator -- new fan motor running fine but found clogged expansion valve causing poor refrigerant flow. Replaced TXV, performed superheat adjustment. System stable at 33F after 1hr monitoring.",
+      "description_cleaned": "Return visit walk-in cooler temp climbing. New fan motor OK but expansion valve clogged -- poor refrigerant flow to evaporator. Replaced TXV, adjusted superheat. System stable at 33F after one hour monitoring.",
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "line_items": [
+        { "activity": "Labor", "description": "TXV diagnosis + replacement", "qty": 4, "rate": 140, "amount": 560.00 },
+        { "activity": "Material", "description": "Thermostatic expansion valve", "qty": 1, "rate": 275, "amount": 275.00 },
+        { "activity": "Material", "description": "Refrigerant R-404A top-off", "qty": 2, "rate": 65, "amount": 130.00 },
+        { "activity": "Tech", "description": "Technician time", "qty": 4, "rate": 80, "amount": 320.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 140, "amount": 140.00 }
+      ],
+      "labor_summary": { "total_labor_hours": 4, "total_tech_hours": 4, "labor_rate": 140.0, "tech_rate": 80.0 },
+      "materials": [
+        { "item": "Thermostatic expansion valve", "unit_price": 275.0 },
+        { "item": "Refrigerant R-404A", "unit_price": 65.0 }
+      ],
+      "extraction_confidence": 0.92
+    },
+    {
+      "invoice_id": "CUSTOM-003",
+      "invoice_num": "PM-2025-0088",
+      "vendor_raw": "Pinnacle Mechanical Services",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "1450 Lakeshore Blvd, Lake Worth FL 33460",
+      "invoice_date": "2025-11-10",
+      "service_date": "2025-11-09",
+      "amount": 2340.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["WO-60105"],
+      "gl_codes_distinct": ["COGS Install Expense : Maintenance Expense - P2 Mechanical"],
+      "description_raw": "RTU #5 not heating. Found gas valve stuck closed -- no gas flow to burner assembly. Replaced gas valve, cleaned burner tubes, verified ignition sequence. Tested high-limit and rollout switches. Unit producing 125F supply air at full fire.",
+      "description_cleaned": "RTU #5 no heat. Gas valve stuck closed, no flow to burners. Replaced gas valve, cleaned burner tubes, verified ignition sequence and safety switches (high-limit, rollout). Unit producing 125F supply air at full fire.",
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "line_items": [
+        { "activity": "Labor", "description": "Gas valve diagnosis + replacement", "qty": 3, "rate": 185, "amount": 555.00 },
+        { "activity": "Material", "description": "Honeywell gas valve VR8300", "qty": 1, "rate": 420, "amount": 420.00 },
+        { "activity": "Labor", "description": "Burner cleaning + safety testing", "qty": 2, "rate": 185, "amount": 370.00 },
+        { "activity": "Tech", "description": "Technician time", "qty": 5, "rate": 95, "amount": 475.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "labor_summary": { "total_labor_hours": 5, "total_tech_hours": 5, "labor_rate": 185.0, "tech_rate": 95.0 },
+      "materials": [
+        { "item": "Honeywell gas valve VR8300", "unit_price": 420.0 }
+      ],
+      "extraction_confidence": 0.96
+    },
+    {
+      "invoice_id": "CUSTOM-004",
+      "invoice_num": "PM-2025-0091",
+      "vendor_raw": "Pinnacle Mechanical Services",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "1450 Lakeshore Blvd, Lake Worth FL 33460",
+      "invoice_date": "2025-11-12",
+      "service_date": "2025-11-11",
+      "amount": 2340.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["WO-60105"],
+      "gl_codes_distinct": ["COGS Install Expense : Maintenance Expense - P2 Mechanical"],
+      "description_raw": "Dispatched for RTU 5 heating failure at LAKE-2200. Gas valve not opening on call for heat. Pulled old valve (Honeywell VR8300, corroded internals). Installed new valve, cleaned scale from burner assembly, cycled ignition 5x to confirm reliable light-off. Tested rollout + high-limit. Supply temp 124F steady.",
+      "description_cleaned": "RTU 5 heating failure. Gas valve not opening on call for heat -- corroded internals. Installed new Honeywell VR8300 valve, cleaned scale from burner assembly. Cycled ignition 5x for reliable light-off. Rollout and high-limit switches tested OK. Supply temp 124F steady.",
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "line_items": [
+        { "activity": "Labor", "description": "Gas valve replacement + burner service", "qty": 5, "rate": 185, "amount": 925.00 },
+        { "activity": "Material", "description": "Gas valve Honeywell VR8300", "qty": 1, "rate": 420, "amount": 420.00 },
+        { "activity": "Labor", "description": "Safety switch testing + system verification", "qty": 2, "rate": 185, "amount": 370.00 },
+        { "activity": "Tech", "description": "Technician time", "qty": 3, "rate": 95, "amount": 285.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "labor_summary": { "total_labor_hours": 7, "total_tech_hours": 3, "labor_rate": 185.0, "tech_rate": 95.0 },
+      "materials": [
+        { "item": "Gas valve Honeywell VR8300", "unit_price": 420.0 }
+      ],
+      "extraction_confidence": 0.93
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "TEST-001",
+      "invoice_num": "INV-78001",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-01",
+      "service_date": "2025-11-30",
+      "amount": 2150.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90100"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Walk-in freezer alarm, compressor not running. Burnt contactor found. Replaced contactor and overload relay. Verified compressor amp draw within spec. Unit pulling down to -10F.",
+      "line_items": [
+        { "activity": "Labor", "description": "Emergency diagnosis + repair", "qty": 3, "rate": 165, "amount": 495.00 },
+        { "activity": "Material", "description": "Contactor 40A 3-pole", "qty": 1, "rate": 185, "amount": 185.00 },
+        { "activity": "Material", "description": "Overload relay assembly", "qty": 1, "rate": 220, "amount": 220.00 },
+        { "activity": "After-hours", "description": "Emergency surcharge", "qty": 1, "rate": 350, "amount": 350.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.95
+    },
+    {
+      "invoice_id": "TEST-002",
+      "invoice_num": "INV-78015",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-05",
+      "service_date": "2025-11-30",
+      "amount": 2150.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90100"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Walk-in freezer compressor would not start. Bad contactor and failed overload diagnosed. Installed new 3-pole contactor and overload relay. Checked compressor amps, all within range. Freezer temp recovering to -10F.",
+      "line_items": [
+        { "activity": "Labor", "description": "Diagnosis and repair", "qty": 3, "rate": 165, "amount": 495.00 },
+        { "activity": "Material", "description": "3-pole contactor 40 amp", "qty": 1, "rate": 185, "amount": 185.00 },
+        { "activity": "Material", "description": "Compressor overload relay", "qty": 1, "rate": 220, "amount": 220.00 },
+        { "activity": "After-hours", "description": "Emergency call-out fee", "qty": 1, "rate": 350, "amount": 350.00 },
+        { "activity": "Travel", "description": "Service truck", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    },
+    {
+      "invoice_id": "TEST-003",
+      "invoice_num": "INV-78022",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-10",
+      "service_date": "2025-12-09",
+      "amount": 1890.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90145"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Walk-in freezer alarm. Evaporator coil icing heavily. Defrost timer not advancing. Replaced defrost timer, tested heaters -- all three circuits energizing properly. Reset ice buildup manually.",
+      "line_items": [
+        { "activity": "Labor", "description": "Defrost system diagnosis", "qty": 2.5, "rate": 165, "amount": 412.50 },
+        { "activity": "Material", "description": "Defrost timer", "qty": 1, "rate": 145, "amount": 145.00 },
+        { "activity": "Labor", "description": "Ice removal and coil cleaning", "qty": 2, "rate": 165, "amount": 330.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": true, "has_keyword_revised": false },
+      "extraction_confidence": 0.91
+    },
+    {
+      "invoice_id": "TEST-004",
+      "invoice_num": "INV-78038",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-12",
+      "service_date": "2025-12-11",
+      "amount": 1750.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90145"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Follow-up walk-in freezer defrost issue recurring. Ice building on evaporator. One defrost heater element open. Replaced heater element and termination thermostat. Verified heaters cycling with timer. Coil clear.",
+      "line_items": [
+        { "activity": "Labor", "description": "Heater element diagnosis + replacement", "qty": 3, "rate": 165, "amount": 495.00 },
+        { "activity": "Material", "description": "Defrost heater element 1500W", "qty": 1, "rate": 210, "amount": 210.00 },
+        { "activity": "Material", "description": "Termination thermostat", "qty": 1, "rate": 85, "amount": 85.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": true, "has_keyword_revised": false },
+      "extraction_confidence": 0.92
+    },
+    {
+      "invoice_id": "TEST-005",
+      "invoice_num": "INV-78050",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-15",
+      "service_date": "2025-12-14",
+      "amount": 980.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90200"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Prep table cooler running warm. Condenser fan motor failed. Replaced condenser fan motor, blade, and run capacitor. Unit pulling down to 36F.",
+      "line_items": [
+        { "activity": "Labor", "description": "Fan motor replacement", "qty": 1.5, "rate": 165, "amount": 247.50 },
+        { "activity": "Material", "description": "Condenser fan motor", "qty": 1, "rate": 175, "amount": 175.00 },
+        { "activity": "Material", "description": "Fan blade 18in", "qty": 1, "rate": 55, "amount": 55.00 },
+        { "activity": "Material", "description": "Run capacitor 10uF", "qty": 1, "rate": 35, "amount": 35.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.94
+    },
+    {
+      "invoice_id": "TEST-006",
+      "invoice_num": "INV-78055",
+      "vendor_raw": "CoolAir Refrigeration",
+      "vendor_normalized": "COOLAIR_REFRIGERATION",
+      "site_id": "STORE-440",
+      "site_address": "8820 Westheimer Rd, Houston TX 77063",
+      "invoice_date": "2025-12-17",
+      "service_date": "2025-12-16",
+      "amount": 1120.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-90210"],
+      "gl_codes_distinct": ["Maintenance Expense - P2 Mechanical"],
+      "description_cleaned": "Reach-in cooler not holding temp. Compressor running but not pumping, low side pressure at 80 psi. Failed compressor valve plate. Replaced compressor valves, evacuated and recharged. Cooler holding 38F.",
+      "line_items": [
+        { "activity": "Labor", "description": "Compressor valve replacement", "qty": 3, "rate": 165, "amount": 495.00 },
+        { "activity": "Material", "description": "Valve plate assembly", "qty": 1, "rate": 165, "amount": 165.00 },
+        { "activity": "Material", "description": "Refrigerant R-134a", "qty": 3, "rate": 45, "amount": 135.00 },
+        { "activity": "Travel", "description": "Truck charge", "qty": 1, "rate": 150, "amount": 150.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    }
+  ]
+}

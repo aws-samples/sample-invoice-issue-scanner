@@ -1,0 +1,1307 @@
+{
+  "_metadata": {
+    "description": "Enriched invoice records — the output of the Stage 0 preprocessing pipeline. Each record represents a fully processed invoice with PDF-extracted fields merged with AP/ERP system data. This is the PoC starting point: detection engines operate on these records, not raw PDFs.",
+    "schema_version": "1.0",
+    "pipeline_run": "2025-10-15T06:00:00Z",
+    "total_invoices": 14,
+    "source": "Synthetic data generated for PoC demonstration"
+  },
+  "invoices": [
+    {
+      "invoice_id": "INV-001",
+      "invoice_num": "253326865-001",
+      "vendor_raw": "Octank Equipment Rentals (North America), Inc.",
+      "vendor_normalized": "OCTANK_EQUIPMENT",
+      "site_id": "GC-682",
+      "site_address": "4520 Broadway, Galveston TX 77551",
+      "invoice_date": "2025-09-22",
+      "service_date": "2025-09-18",
+      "amount": 385.61,
+      "status": "COMPLETE",
+      "customer_responsible": true,
+      "work_orders": [],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-09-18",
+          "activity": "Parts",
+          "description": "Crown",
+          "quantity": 1,
+          "rate": 45.00,
+          "amount": 45.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 2,
+          "date": "2025-09-18",
+          "activity": "Parts",
+          "description": "Panel Aero",
+          "quantity": 1,
+          "rate": 28.50,
+          "amount": 28.50,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 3,
+          "date": "2025-09-18",
+          "activity": "Parts",
+          "description": "Fill Cap",
+          "quantity": 1,
+          "rate": 12.00,
+          "amount": 12.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 4,
+          "date": "2025-09-18",
+          "activity": "Parts",
+          "description": "GFCI",
+          "quantity": 1,
+          "rate": 18.50,
+          "amount": 18.50,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 5,
+          "date": "2025-09-18",
+          "activity": "Labor-Repair",
+          "description": "Brandon Welborn, 1.00 hr, Labor-Repair",
+          "quantity": 1,
+          "rate": 175.00,
+          "amount": 175.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P2 Mechanical"
+        },
+        {
+          "line": 6,
+          "date": "2025-09-18",
+          "activity": "Cleaning",
+          "description": "Cleaning charge for grease",
+          "quantity": 1,
+          "rate": 106.61,
+          "amount": 106.61,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical",
+        "COGS Install Expense : Outsourced Labor - P2 Mechanical"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "PARTS: Crown, Panel Aero, Fill Cap, GFCI\nLABOR: Brandon Welborn, 1.00 hr, Labor-Repair\n\nISSUE: CUSTOMER DAMAGE AND CLEANING\n\nCAUSE: Crown of machine broken, fill cap missing, GFI covered in grease and prongs missing\nCORRECTION: Replace crown, fill cap, and GFI. Cleaning charge for grease.",
+      "description_cleaned": "ISSUE: CUSTOMER DAMAGE AND CLEANING. CAUSE: Crown of machine broken, fill cap missing, GFI covered in grease and prongs missing. CORRECTION: Replace crown, fill cap, and GFI. Cleaning charge for grease.",
+      "description_embedding": [0.018, -0.032, 0.071, 0.044, -0.019, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 1,
+        "total_tech_hours": 0,
+        "labor_rate": 175.00,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Crown", "unit_price": 45.00},
+        {"item": "Panel Aero", "unit_price": 28.50},
+        {"item": "Fill Cap", "unit_price": 12.00},
+        {"item": "GFCI", "unit_price": 18.50}
+      ],
+      "extraction_confidence": 0.95,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-002",
+      "invoice_num": "6130",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "POOG-1001",
+      "site_address": "1200 Main St, Poughkeepsie NY 12601",
+      "invoice_date": "2025-03-03",
+      "service_date": "2025-02-28",
+      "amount": 3921.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["86341"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-02-28",
+          "activity": "Enhancement-Material",
+          "description": "Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps",
+          "quantity": 1,
+          "rate": 1960.50,
+          "amount": 1960.50,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P1"
+        },
+        {
+          "line": 2,
+          "date": "2025-02-28",
+          "activity": "Enhancement-Labor",
+          "description": "Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers",
+          "quantity": 1,
+          "rate": 1400.50,
+          "amount": 1400.50,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P1"
+        },
+        {
+          "line": 3,
+          "date": "2025-02-28",
+          "activity": "EC Motors",
+          "description": "Strip curtains and EC motor replacement",
+          "quantity": 2,
+          "rate": 140.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 4,
+          "date": "2025-02-28",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 5,
+          "date": "2025-02-28",
+          "activity": "Permit Fee",
+          "description": "City inspection permit",
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P1",
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Enhancement-Material: Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers\nEC Motors: Strip curtains and EC motor replacement",
+      "description_cleaned": "Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps. Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers. Strip curtains and EC motor replacement.",
+      "description_embedding": [0.034, -0.056, 0.092, 0.011, -0.038, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Door closers", "unit_price": null},
+        {"item": "Door sweeps", "unit_price": null},
+        {"item": "EC motors", "unit_price": null},
+        {"item": "Strip curtains", "unit_price": null}
+      ],
+      "extraction_confidence": 0.88,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-003",
+      "invoice_num": "6135",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "POOG-1001",
+      "site_address": "1200 Main St, Poughkeepsie NY 12601",
+      "invoice_date": "2025-03-04",
+      "service_date": "2025-02-28",
+      "amount": 3821.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["86341"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-02-28",
+          "activity": "Enhancement-Material",
+          "description": "Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps",
+          "quantity": 1,
+          "rate": 1910.50,
+          "amount": 1910.50,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P1"
+        },
+        {
+          "line": 2,
+          "date": "2025-02-28",
+          "activity": "Enhancement-Labor",
+          "description": "Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers",
+          "quantity": 1,
+          "rate": 1350.50,
+          "amount": 1350.50,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P1"
+        },
+        {
+          "line": 3,
+          "date": "2025-02-28",
+          "activity": "EC Motors",
+          "description": "Strip curtains and EC motor replacement",
+          "quantity": 2,
+          "rate": 140.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 4,
+          "date": "2025-02-28",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        },
+        {
+          "line": 5,
+          "date": "2025-02-28",
+          "activity": "Permit Fee",
+          "description": "City inspection permit",
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P1",
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Enhancement-Material: Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers\nEC Motors: Strip curtains and EC motor replacement",
+      "description_cleaned": "Pre and post survey, chemically cleaning condensers, two door closers, two door sweeps. Installed two door sweeps, removed and installed two door closers, chemically cleaned condensers. Strip curtains and EC motor replacement.",
+      "description_embedding": [0.033, -0.054, 0.090, 0.012, -0.037, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Door closers", "unit_price": null},
+        {"item": "Door sweeps", "unit_price": null},
+        {"item": "EC motors", "unit_price": null},
+        {"item": "Strip curtains", "unit_price": null}
+      ],
+      "extraction_confidence": 0.88,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-004",
+      "invoice_num": "7454",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "DENNYS-7802",
+      "site_address": "2525 N. Hollywood Way, Burbank CA 91505",
+      "invoice_date": "2025-08-05",
+      "service_date": "2025-08-01",
+      "amount": 840.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["111079"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-08-01",
+          "activity": "Enhancement-Material",
+          "description": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588. Revised Invoice — See original invoice #7389 for reference. Pre and post survey, chemically cleaning condensers",
+          "quantity": 1,
+          "rate": 420.00,
+          "amount": 420.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-08-01",
+          "activity": "Enhancement-Labor",
+          "description": "Installed two door sweeps, removed and installed two door closers",
+          "quantity": 1,
+          "rate": 280.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-08-01",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology",
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588\nRevised Invoice — See original invoice #7389 for reference.\nEnhancement-Material: Pre and post survey, chemically cleaning condensers\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers",
+      "description_cleaned": "Revised Invoice — See original invoice #7389 for reference. Pre and post survey, chemically cleaning condensers. Installed two door sweeps, removed and installed two door closers.",
+      "description_embedding": [0.041, -0.029, 0.063, 0.027, -0.051, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": true
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [],
+      "extraction_confidence": 0.91,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-005",
+      "invoice_num": "7455",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "DENNYS-7802",
+      "site_address": "2525 N. Hollywood Way, Burbank CA 91505",
+      "invoice_date": "2025-08-05",
+      "service_date": "2025-08-02",
+      "amount": 840.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["111079"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-08-02",
+          "activity": "Enhancement-Material",
+          "description": "Make: CARRIER | Model: 50TC0A07A2A5A0A0G0 | Serial: 4118C82733. Chemically cleaning condensers",
+          "quantity": 1,
+          "rate": 420.00,
+          "amount": 420.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-08-02",
+          "activity": "Enhancement-Labor",
+          "description": "Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2",
+          "quantity": 1,
+          "rate": 280.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-08-02",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology",
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Make: CARRIER | Model: 50TC0A07A2A5A0A0G0 | Serial: 4118C82733\nEnhancement-Material: Chemically cleaning condensers\nEnhancement-Labor: Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2",
+      "description_cleaned": "Chemically cleaning condensers. Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2.",
+      "description_embedding": [0.039, -0.031, 0.067, 0.022, -0.048, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [],
+      "extraction_confidence": 0.93,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-006",
+      "invoice_num": "7456",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "DENNYS-7802",
+      "site_address": "2525 N. Hollywood Way, Burbank CA 91505",
+      "invoice_date": "2025-08-05",
+      "service_date": "2025-08-02",
+      "amount": 840.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["111079"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-08-02",
+          "activity": "Enhancement-Material",
+          "description": "Make: CARRIER | Model: 50TC0A07A2A5A0A0G0 | Serial: 4118C82733. Chemically cleaning condensers",
+          "quantity": 1,
+          "rate": 420.00,
+          "amount": 420.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-08-02",
+          "activity": "Enhancement-Labor",
+          "description": "Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2",
+          "quantity": 1,
+          "rate": 280.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-08-02",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology",
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Make: CARRIER | Model: 50TC0A07A2A5A0A0G0 | Serial: 4118C82733\nEnhancement-Material: Chemically cleaning condensers\nEnhancement-Labor: Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2",
+      "description_cleaned": "Chemically cleaning condensers. Cleaned condenser coils, checked refrigerant levels, inspected HVAC Units #1 and #2.",
+      "description_embedding": [0.039, -0.031, 0.067, 0.022, -0.048, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [],
+      "extraction_confidence": 0.93,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-007",
+      "invoice_num": "7697",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-09-16",
+      "service_date": "2025-09-08",
+      "amount": 1975.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["116165"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-09-08",
+          "activity": "Service Call - HVAC",
+          "description": "Reason for Call Excessive water dripping from the unit. Owner noticed bulging of pan.",
+          "quantity": 7,
+          "rate": 140.00,
+          "amount": 980.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-09-08",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 7,
+          "rate": 80.00,
+          "amount": 560.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-09-08",
+          "activity": "Install-Misc",
+          "description": "Pan — 70x30 metal secondary drain pan",
+          "quantity": 1,
+          "rate": 150.00,
+          "amount": 150.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-09-08",
+          "activity": "Hardware",
+          "description": "3/4 PVC pipe, 90/45 degree elbows, insulation tape",
+          "quantity": 1,
+          "rate": 145.00,
+          "amount": 145.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 5,
+          "date": "2025-09-08",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology",
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Reason for Call Excessive water dripping from the unit. Owner noticed bulging of pan previously installed. Arrive on site found pan is not draining fast enough and the unit is producing excess condensate creating overflow risk and dripping on guest below. Installed a new 70x30 metal secondary drain pan. Remade condensate drain with correct slope and secure fittings. Insulated exposed condensate lines to reduce sweating. Flood-tested new pan to verify no leaks. Ran new 3/4\" PVC pipe with 90 and 45 degree elbows. Insulated all piping with insulation tape. Pan is watertight with confirmed pitch. Condensate lines secure, properly sloped, and insulated. System draining correctly with no active leaks observed.",
+      "description_cleaned": "Excessive water dripping from unit. Owner noticed bulging of pan. Pan not draining fast enough, excess condensate, overflow risk. Installed new 70x30 metal secondary drain pan. Remade condensate drain with correct slope. Insulated exposed lines. Ran new 3/4 PVC pipe with 90 and 45 degree elbows. Pan watertight, no active leaks.",
+      "description_embedding": [0.023, -0.041, 0.087, 0.044, -0.019, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 7,
+        "total_tech_hours": 7,
+        "labor_rate": 140.00,
+        "tech_rate": 80.00
+      },
+      "materials": [
+        {"item": "Pan — 70x30 metal secondary drain pan", "unit_price": 150.00},
+        {"item": "3/4 PVC pipe, 90/45 degree elbows, insulation tape", "unit_price": 145.00}
+      ],
+      "extraction_confidence": 0.95,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-008",
+      "invoice_num": "7698",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-09-20",
+      "service_date": "2025-09-12",
+      "amount": 1245.00,
+      "status": "PENDING_APPROVAL",
+      "customer_responsible": false,
+      "work_orders": ["116165"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-09-12",
+          "activity": "Service Call - HVAC",
+          "description": "Reason for Call Excessive water dripping from the unit. Owner noticed bulging of pan.",
+          "quantity": 4,
+          "rate": 140.00,
+          "amount": 560.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-09-12",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 4,
+          "rate": 80.00,
+          "amount": 320.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-09-12",
+          "activity": "Install-Misc",
+          "description": "Metal pan — 70x30 secondary drain pan",
+          "quantity": 1,
+          "rate": 225.00,
+          "amount": 225.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-09-12",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology",
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Reason for Call Excessive water dripping from the unit. Owner noticed bulging of pan previously installed. Arrive on site found pan is not draining fast enough and the unit is producing excess condensate creating overflow risk and dripping on guest below. Installed a new 70x30 metal secondary drain pan. Remade condensate drain with correct slope and secure fittings. Insulated exposed condensate lines to reduce sweating. Flood-tested new pan to verify no leaks. Ran new 3/4\" PVC pipe with 90 and 45 degree elbows. Insulated all piping with insulation tape. Pan is watertight with confirmed pitch. Condensate lines secure, properly sloped, and insulated. System draining correctly with no active leaks observed.",
+      "description_cleaned": "Excessive water dripping from unit. Owner noticed bulging of pan. Pan not draining fast enough, excess condensate, overflow risk. Installed new 70x30 metal secondary drain pan. Remade condensate drain with correct slope. Insulated exposed lines. Ran new 3/4 PVC pipe with 90 and 45 degree elbows. Pan watertight, no active leaks.",
+      "description_embedding": [0.024, -0.040, 0.086, 0.043, -0.020, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 4,
+        "total_tech_hours": 4,
+        "labor_rate": 140.00,
+        "tech_rate": 80.00
+      },
+      "materials": [
+        {"item": "Metal pan — 70x30 secondary drain pan", "unit_price": 225.00}
+      ],
+      "extraction_confidence": 0.95,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-009",
+      "invoice_num": "7389",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "DENNYS-7802",
+      "site_address": "2525 N. Hollywood Way, Burbank CA 91505",
+      "invoice_date": "2025-07-22",
+      "service_date": "2025-07-18",
+      "amount": 840.00,
+      "status": "PAID",
+      "customer_responsible": false,
+      "work_orders": ["111079"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-07-18",
+          "activity": "Enhancement-Material",
+          "description": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588. Pre and post survey, chemically cleaning condensers",
+          "quantity": 1,
+          "rate": 420.00,
+          "amount": 420.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-07-18",
+          "activity": "Enhancement-Labor",
+          "description": "Installed two door sweeps, removed and installed two door closers",
+          "quantity": 1,
+          "rate": 280.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-07-18",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology",
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Make: CARRIER | Model: 50TC-D08 | Serial: 3918G53588\nEnhancement-Material: Pre and post survey, chemically cleaning condensers\nEnhancement-Labor: Installed two door sweeps, removed and installed two door closers",
+      "description_cleaned": "Pre and post survey, chemically cleaning condensers. Installed two door sweeps, removed and installed two door closers.",
+      "description_embedding": [0.040, -0.030, 0.065, 0.025, -0.049, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": null,
+        "total_tech_hours": null,
+        "labor_rate": null,
+        "tech_rate": null
+      },
+      "materials": [],
+      "extraction_confidence": 0.92,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-010",
+      "invoice_num": "7301",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-07-10",
+      "service_date": "2025-07-07",
+      "amount": 1120.00,
+      "status": "PAID",
+      "customer_responsible": false,
+      "work_orders": ["108342"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-07-07",
+          "activity": "Service Call - HVAC",
+          "description": "Condenser cleaning and inspection. Checked refrigerant levels, cleaned coils, inspected electrical connections.",
+          "quantity": 3,
+          "rate": 140.00,
+          "amount": 420.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-07-07",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 3,
+          "rate": 80.00,
+          "amount": 240.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-07-07",
+          "activity": "Materials",
+          "description": "Coil cleaner solution, replacement filter",
+          "quantity": 1,
+          "rate": 180.00,
+          "amount": 180.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-07-07",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 5,
+          "date": "2025-07-07",
+          "activity": "Disposal",
+          "description": "Old filter disposal fee",
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology",
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Condenser cleaning and inspection. Checked refrigerant levels, cleaned coils, inspected electrical connections. Replaced air filter. Old filter disposed.",
+      "description_cleaned": "Condenser cleaning and inspection. Checked refrigerant levels, cleaned coils, inspected electrical connections. Replaced air filter.",
+      "description_embedding": [0.015, -0.048, 0.072, 0.031, -0.026, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 3,
+        "total_tech_hours": 3,
+        "labor_rate": 140.00,
+        "tech_rate": 80.00
+      },
+      "materials": [
+        {"item": "Coil cleaner solution", "unit_price": null},
+        {"item": "Replacement filter", "unit_price": null}
+      ],
+      "extraction_confidence": 0.94,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-011",
+      "invoice_num": "7198",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-06-28",
+      "service_date": "2025-06-25",
+      "amount": 650.00,
+      "status": "PAID",
+      "customer_responsible": false,
+      "work_orders": ["106799"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-06-25",
+          "activity": "Service Call - HVAC",
+          "description": "Thermostat calibration. Unit not maintaining set temperature. Recalibrated thermostat, verified sensor readings.",
+          "quantity": 2,
+          "rate": 140.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-06-25",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 2,
+          "rate": 80.00,
+          "amount": 160.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-06-25",
+          "activity": "Parts",
+          "description": "Replacement thermostat sensor",
+          "quantity": 1,
+          "rate": 70.00,
+          "amount": 70.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-06-25",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology",
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Thermostat calibration. Unit not maintaining set temperature. Recalibrated thermostat, verified sensor readings. Replaced faulty sensor. System operating within normal range after repair.",
+      "description_cleaned": "Thermostat calibration. Unit not maintaining set temperature. Recalibrated thermostat, verified sensor readings. Replaced faulty sensor. System operating within normal range.",
+      "description_embedding": [0.008, -0.055, 0.049, 0.038, -0.033, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2,
+        "total_tech_hours": 2,
+        "labor_rate": 140.00,
+        "tech_rate": 80.00
+      },
+      "materials": [
+        {"item": "Replacement thermostat sensor", "unit_price": 70.00}
+      ],
+      "extraction_confidence": 0.96,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-012",
+      "invoice_num": "7520",
+      "vendor_raw": "Subtech HVAC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "2930 Bristol St, Costa Mesa CA 92626",
+      "invoice_date": "2025-08-15",
+      "service_date": "2025-08-12",
+      "amount": 560.00,
+      "status": "PAID",
+      "customer_responsible": false,
+      "work_orders": ["112450"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-08-12",
+          "activity": "Service Call - HVAC",
+          "description": "Quarterly filter change and system inspection. Replaced 4 air filters, checked belt tension, verified refrigerant charge.",
+          "quantity": 2,
+          "rate": 140.00,
+          "amount": 280.00,
+          "gl_code": "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-08-12",
+          "activity": "Materials",
+          "description": "4x MERV-13 air filters (20x25x4)",
+          "quantity": 4,
+          "rate": 35.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-08-12",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 140.00,
+          "amount": 140.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Outsourced Labor - P3 - HVAC Technology",
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": true,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Quarterly filter change and system inspection. Replaced 4 air filters, checked belt tension, verified refrigerant charge. All systems operating normally.",
+      "description_cleaned": "Quarterly filter change and system inspection. Replaced 4 air filters, checked belt tension, verified refrigerant charge. All systems operating normally.",
+      "description_embedding": [0.012, -0.044, 0.058, 0.035, -0.029, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2,
+        "total_tech_hours": 0,
+        "labor_rate": 140.00,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "MERV-13 air filter (20x25x4)", "unit_price": 35.00}
+      ],
+      "extraction_confidence": 0.97,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-013",
+      "invoice_num": "PM-9281",
+      "vendor_raw": "Pinnacle Mechanical Services",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "1450 Lakeshore Blvd, Lake Worth FL 33460",
+      "invoice_date": "2025-10-10",
+      "service_date": "2025-10-07",
+      "amount": 2650.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-44210"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-10-07",
+          "activity": "Service Call - HVAC",
+          "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744. RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted. Removed and replaced compressor, contactor, and filter drier.",
+          "quantity": 5,
+          "rate": 185.00,
+          "amount": 925.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-10-07",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 5,
+          "rate": 95.00,
+          "amount": 475.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-10-07",
+          "activity": "Parts - Compressor",
+          "description": "Copeland scroll compressor ZP51K5E-TFD, contactor, filter drier",
+          "quantity": 1,
+          "rate": 250.00,
+          "amount": 250.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-10-07",
+          "activity": "Refrigerant",
+          "description": "R-410A refrigerant — evacuated, pressure tested, recharged",
+          "quantity": 1,
+          "rate": 850.00,
+          "amount": 850.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 5,
+          "date": "2025-10-07",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 150.00,
+          "amount": 150.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": false,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Revised Invoice — See original invoice #PM-9164 for reference. Make: LENNOX Model: LGH120H4BM Serial: 6321W08744. Service Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted. Removed and replaced compressor, contactor, and filter drier. Evacuated, pressure tested, and recharged system with R-410A. Verified subcooling and superheat within spec. Unit operational.",
+      "description_cleaned": "RTU #3 not cooling. Compressor #2 locked rotor, contactor pitted. Replaced compressor, contactor, filter drier. Evacuated, pressure tested, recharged R-410A. Subcooling and superheat within spec. Unit operational.",
+      "description_embedding": [0.031, -0.058, 0.092, 0.047, -0.018, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": true
+      },
+      "labor_summary": {
+        "total_labor_hours": 5,
+        "total_tech_hours": 5,
+        "labor_rate": 185.00,
+        "tech_rate": 95.00
+      },
+      "materials": [
+        {"item": "Copeland scroll compressor ZP51K5E-TFD", "unit_price": null},
+        {"item": "Contactor", "unit_price": null},
+        {"item": "Filter drier", "unit_price": null},
+        {"item": "R-410A refrigerant", "unit_price": null}
+      ],
+      "extraction_confidence": 0.93,
+      "date_ingested": "2025-10-15"
+    },
+
+    {
+      "invoice_id": "INV-014",
+      "invoice_num": "PM-9164",
+      "vendor_raw": "Pinnacle Mechanical Services",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "1450 Lakeshore Blvd, Lake Worth FL 33460",
+      "invoice_date": "2025-10-10",
+      "service_date": "2025-10-07",
+      "amount": 2650.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-44210"],
+
+      "line_items": [
+        {
+          "line": 1,
+          "date": "2025-10-07",
+          "activity": "Service Call - HVAC",
+          "description": "Make: LENNOX | Model: LGH120H4BM | Serial: 6321W08744. RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted. Removed and replaced compressor, contactor, and filter drier.",
+          "quantity": 5,
+          "rate": 185.00,
+          "amount": 925.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 2,
+          "date": "2025-10-07",
+          "activity": "Tech Help",
+          "description": null,
+          "quantity": 5,
+          "rate": 95.00,
+          "amount": 475.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 3,
+          "date": "2025-10-07",
+          "activity": "Parts - Compressor",
+          "description": "Copeland scroll compressor ZP51K5E-TFD, contactor, filter drier",
+          "quantity": 1,
+          "rate": 250.00,
+          "amount": 250.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 4,
+          "date": "2025-10-07",
+          "activity": "Refrigerant",
+          "description": "R-410A refrigerant — evacuated, pressure tested, recharged",
+          "quantity": 1,
+          "rate": 850.00,
+          "amount": 850.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        },
+        {
+          "line": 5,
+          "date": "2025-10-07",
+          "activity": "Truck Charge",
+          "description": null,
+          "quantity": 1,
+          "rate": 150.00,
+          "amount": 150.00,
+          "gl_code": "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+        }
+      ],
+
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P3 HVAC Technology"
+      ],
+      "rule_eligibility": {
+        "rule_1": true,
+        "rule_2": false,
+        "rule_3": true,
+        "rule_4": true,
+        "rule_5": true
+      },
+
+      "description_raw": "Make: LENNOX Model: LGH120H4BM Serial: 6321W08744. Service Call: RTU #3 not cooling. Found compressor #2 locked rotor, contactor pitted. Removed and replaced compressor, contactor, and filter drier. Evacuated, pressure tested, and recharged system with R-410A. Verified subcooling and superheat within spec. Unit operational.",
+      "description_cleaned": "RTU #3 not cooling. Compressor #2 locked rotor, contactor pitted. Replaced compressor, contactor, filter drier. Evacuated, pressure tested, recharged R-410A. Subcooling and superheat within spec. Unit operational.",
+      "description_embedding": [0.030, -0.057, 0.091, 0.046, -0.019, "... (1024 dimensions)"],
+
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 5,
+        "total_tech_hours": 5,
+        "labor_rate": 185.00,
+        "tech_rate": 95.00
+      },
+      "materials": [
+        {"item": "Copeland scroll compressor ZP51K5E-TFD", "unit_price": null},
+        {"item": "Contactor", "unit_price": null},
+        {"item": "Filter drier", "unit_price": null},
+        {"item": "R-410A refrigerant", "unit_price": null}
+      ],
+      "extraction_confidence": 0.95,
+      "date_ingested": "2025-10-15"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "TEST-019",
+      "invoice_num": "EC-7801",
+      "vendor_raw": "Brightline Electric",
+      "vendor_normalized": "BRIGHTLINE_ELECTRIC",
+      "site_id": "PLANT-5",
+      "site_address": "1100 Industrial Pkwy, Fontana CA 92335",
+      "invoice_date": "2025-11-14",
+      "service_date": "2025-11-13",
+      "amount": 5400.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-55500"],
+      "gl_codes_distinct": ["Capital Repair - Electrical"],
+      "description_cleaned": "Panel upgrade dock area. Existing 200A panel with tripping breakers and scorch marks. Replaced with new 400A panel. Moved all circuits, labeled, torqued connections to spec. Passed city inspection.",
+      "line_items": [
+        { "activity": "Labor", "description": "Master electrician", "qty": 8, "rate": 175, "amount": 1400.00 },
+        { "activity": "Labor", "description": "Journeyman electrician", "qty": 8, "rate": 135, "amount": 1080.00 },
+        { "activity": "Material", "description": "400A main breaker panel", "qty": 1, "rate": 1450, "amount": 1450.00 },
+        { "activity": "Material", "description": "Circuit breakers (assorted)", "qty": 24, "rate": 35, "amount": 840.00 },
+        { "activity": "Permit", "description": "City electrical permit", "qty": 1, "rate": 350, "amount": 350.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.94
+    },
+    {
+      "invoice_id": "TEST-020",
+      "invoice_num": "EC-7815",
+      "vendor_raw": "Brightline Electric",
+      "vendor_normalized": "BRIGHTLINE_ELECTRIC",
+      "site_id": "PLANT-5",
+      "site_address": "1100 Industrial Pkwy, Fontana CA 92335",
+      "invoice_date": "2025-11-22",
+      "service_date": "2025-11-13",
+      "amount": 5400.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-55500"],
+      "gl_codes_distinct": ["Capital Repair - Electrical"],
+      "description_cleaned": "Electrical panel replacement loading dock. Old 200 amp panel had failed breakers and overheating evidence. Installed new 400 amp service panel. Transferred all branch circuits, torqued and labeled connections. Inspector approved.",
+      "line_items": [
+        { "activity": "Labor", "description": "Master electrician", "qty": 8, "rate": 175, "amount": 1400.00 },
+        { "activity": "Labor", "description": "Journeyman", "qty": 8, "rate": 135, "amount": 1080.00 },
+        { "activity": "Material", "description": "400A service panel", "qty": 1, "rate": 1450, "amount": 1450.00 },
+        { "activity": "Material", "description": "Breakers various", "qty": 24, "rate": 35, "amount": 840.00 },
+        { "activity": "Permit", "description": "Electrical permit", "qty": 1, "rate": 350, "amount": 350.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    },
+    {
+      "invoice_id": "TEST-021",
+      "invoice_num": "FS-3301",
+      "vendor_raw": "Guardian Fire Protection",
+      "vendor_normalized": "GUARDIAN_FIRE",
+      "site_id": "WHS-330",
+      "site_address": "7700 NW Industrial Way, Portland OR 97210",
+      "invoice_date": "2025-11-08",
+      "service_date": "2025-11-07",
+      "amount": 2100.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-60050"],
+      "gl_codes_distinct": ["Maintenance Expense - Fire Protection"],
+      "description_cleaned": "Annual fire sprinkler inspection and testing. Tested flow switches, tamper switches, alarm valves. Found 3 corroded heads in high-rack area -- replaced with quick-response K8 heads. Main drain test satisfactory. System operational.",
+      "line_items": [
+        { "activity": "Labor", "description": "NICET tech - inspection", "qty": 5, "rate": 155, "amount": 775.00 },
+        { "activity": "Labor", "description": "Fitter - head replacement", "qty": 3, "rate": 140, "amount": 420.00 },
+        { "activity": "Material", "description": "QR sprinkler head K8 (3)", "qty": 3, "rate": 85, "amount": 255.00 },
+        { "activity": "Material", "description": "Inspection supplies", "qty": 1, "rate": 150, "amount": 150.00 },
+        { "activity": "Travel", "description": "Service van", "qty": 1, "rate": 95, "amount": 95.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.95
+    },
+    {
+      "invoice_id": "TEST-022",
+      "invoice_num": "FS-3318",
+      "vendor_raw": "Guardian Fire Protection",
+      "vendor_normalized": "GUARDIAN_FIRE",
+      "site_id": "WHS-330",
+      "site_address": "7700 NW Industrial Way, Portland OR 97210",
+      "invoice_date": "2025-11-15",
+      "service_date": "2025-11-14",
+      "amount": 1950.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-60055"],
+      "gl_codes_distinct": ["Maintenance Expense - Fire Protection"],
+      "description_cleaned": "Sprinkler repairs per inspection findings. Replaced 4 corroded heads in areas not accessed during first visit. Tested replacements for proper operation. Replaced stuck tamper switch on riser #3.",
+      "line_items": [
+        { "activity": "Labor", "description": "NICET tech + fitter", "qty": 4, "rate": 155, "amount": 620.00 },
+        { "activity": "Labor", "description": "Fitter - head replacement", "qty": 3, "rate": 140, "amount": 420.00 },
+        { "activity": "Material", "description": "QR sprinkler head K8 (4)", "qty": 4, "rate": 85, "amount": 340.00 },
+        { "activity": "Material", "description": "Tamper switch assembly", "qty": 1, "rate": 165, "amount": 165.00 },
+        { "activity": "Travel", "description": "Service van", "qty": 1, "rate": 95, "amount": 95.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    }
+  ]
+}

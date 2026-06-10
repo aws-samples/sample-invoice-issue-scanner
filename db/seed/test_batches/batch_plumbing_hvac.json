@@ -1,0 +1,150 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "TEST-007",
+      "invoice_num": "PLB-4401",
+      "vendor_raw": "Metro Plumbing Pros",
+      "vendor_normalized": "METRO_PLUMBING",
+      "site_id": "OFC-200",
+      "site_address": "455 Market St, San Francisco CA 94105",
+      "invoice_date": "2025-11-20",
+      "service_date": "2025-11-19",
+      "amount": 3200.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-80050"],
+      "gl_codes_distinct": ["Maintenance Expense - Plumbing"],
+      "description_cleaned": "Water leak 3rd floor restroom. Corroded supply line behind wall. Cut drywall, replaced 6ft copper supply with PEX. Installed new shutoff valve. Pressure tested. Drywall patched, customer to paint.",
+      "line_items": [
+        { "activity": "Labor", "description": "Plumber - leak trace and repair", "qty": 5, "rate": 145, "amount": 725.00 },
+        { "activity": "Labor", "description": "Apprentice assist", "qty": 5, "rate": 85, "amount": 425.00 },
+        { "activity": "Material", "description": "PEX supply line + fittings", "qty": 1, "rate": 180, "amount": 180.00 },
+        { "activity": "Material", "description": "Shutoff valve 3/4in", "qty": 1, "rate": 65, "amount": 65.00 },
+        { "activity": "Material", "description": "Drywall patch materials", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Travel", "description": "Service van", "qty": 1, "rate": 95, "amount": 95.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.94
+    },
+    {
+      "invoice_id": "TEST-008",
+      "invoice_num": "PLB-4422",
+      "vendor_raw": "Metro Plumbing Pros",
+      "vendor_normalized": "METRO_PLUMBING",
+      "site_id": "OFC-200",
+      "site_address": "455 Market St, San Francisco CA 94105",
+      "invoice_date": "2025-11-28",
+      "service_date": "2025-11-19",
+      "amount": 3200.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-80050"],
+      "gl_codes_distinct": ["Maintenance Expense - Plumbing"],
+      "description_cleaned": "Repaired water leak third floor men's room. Supply pipe corroded through. Opened wall, removed old copper (6 feet), ran new PEX. Installed quarter-turn shutoff. Tested full pressure, no leaks. Closed wall with drywall patch.",
+      "line_items": [
+        { "activity": "Labor", "description": "Journeyman plumber", "qty": 5, "rate": 145, "amount": 725.00 },
+        { "activity": "Labor", "description": "Helper", "qty": 5, "rate": 85, "amount": 425.00 },
+        { "activity": "Material", "description": "PEX piping and connectors", "qty": 1, "rate": 180, "amount": 180.00 },
+        { "activity": "Material", "description": "Quarter-turn shutoff valve", "qty": 1, "rate": 65, "amount": 65.00 },
+        { "activity": "Material", "description": "Drywall repair kit", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Travel", "description": "Van", "qty": 1, "rate": 95, "amount": 95.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.92
+    },
+    {
+      "invoice_id": "TEST-009",
+      "invoice_num": "AC-9910",
+      "vendor_raw": "Summit HVAC Solutions",
+      "vendor_normalized": "SUMMIT_HVAC",
+      "site_id": "MALL-55",
+      "site_address": "12000 Pecos Rd, Henderson NV 89044",
+      "invoice_date": "2025-11-01",
+      "service_date": "2025-10-31",
+      "amount": 1450.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-71000"],
+      "gl_codes_distinct": ["Maintenance Expense - HVAC"],
+      "description_cleaned": "Quarterly PM RTU-3. Changed 4 filters 20x25x4, cleaned condenser coils, checked refrigerant pressures, lubricated fan bearings. Belt A52 worn -- replaced. Tested controls and safeties. Unit operating normally.",
+      "line_items": [
+        { "activity": "Labor", "description": "Quarterly PM RTU-3", "qty": 3, "rate": 140, "amount": 420.00 },
+        { "activity": "Material", "description": "Filters 20x25x4 (4-pack)", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Material", "description": "Belt A52", "qty": 1, "rate": 45, "amount": 45.00 },
+        { "activity": "Material", "description": "Coil cleaner concentrate", "qty": 2, "rate": 35, "amount": 70.00 },
+        { "activity": "Travel", "description": "Service vehicle", "qty": 1, "rate": 125, "amount": 125.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.96
+    },
+    {
+      "invoice_id": "TEST-010",
+      "invoice_num": "AC-9945",
+      "vendor_raw": "Summit HVAC Solutions",
+      "vendor_normalized": "SUMMIT_HVAC",
+      "site_id": "MALL-55",
+      "site_address": "12000 Pecos Rd, Henderson NV 89044",
+      "invoice_date": "2025-11-05",
+      "service_date": "2025-11-04",
+      "amount": 1380.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-71005"],
+      "gl_codes_distinct": ["Maintenance Expense - HVAC"],
+      "description_cleaned": "Quarterly PM RTU-4. Replaced filters, cleaned condenser, checked refrigerant. Bearings good. Belt B55 cracked -- replaced. Verified thermostat cycling. All operating normal.",
+      "line_items": [
+        { "activity": "Labor", "description": "Quarterly PM RTU-4", "qty": 2.5, "rate": 140, "amount": 350.00 },
+        { "activity": "Material", "description": "Filters 20x25x4 (4-pack)", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Material", "description": "Belt B55", "qty": 1, "rate": 48, "amount": 48.00 },
+        { "activity": "Material", "description": "Coil cleaner", "qty": 2, "rate": 35, "amount": 70.00 },
+        { "activity": "Travel", "description": "Service vehicle", "qty": 1, "rate": 125, "amount": 125.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.95
+    },
+    {
+      "invoice_id": "TEST-011",
+      "invoice_num": "AC-9960",
+      "vendor_raw": "Summit HVAC Solutions",
+      "vendor_normalized": "SUMMIT_HVAC",
+      "site_id": "MALL-55",
+      "site_address": "12000 Pecos Rd, Henderson NV 89044",
+      "invoice_date": "2025-11-12",
+      "service_date": "2025-11-11",
+      "amount": 2875.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-71020"],
+      "gl_codes_distinct": ["Maintenance Expense - HVAC"],
+      "description_cleaned": "RTU-3 not cooling. Compressor #2 grounded. Recovered refrigerant, replaced compressor, installed new drier, evacuated and recharged system. Both stages operational.",
+      "line_items": [
+        { "activity": "Labor", "description": "Compressor replacement", "qty": 6, "rate": 140, "amount": 840.00 },
+        { "activity": "Material", "description": "Scroll compressor 5-ton", "qty": 1, "rate": 1100, "amount": 1100.00 },
+        { "activity": "Material", "description": "Filter drier", "qty": 1, "rate": 85, "amount": 85.00 },
+        { "activity": "Material", "description": "Refrigerant R-410A (25lb)", "qty": 1, "rate": 225, "amount": 225.00 },
+        { "activity": "Travel", "description": "Service vehicle + crane", "qty": 1, "rate": 300, "amount": 300.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    },
+    {
+      "invoice_id": "TEST-012",
+      "invoice_num": "AC-9978",
+      "vendor_raw": "Summit HVAC Solutions",
+      "vendor_normalized": "SUMMIT_HVAC",
+      "site_id": "MALL-55",
+      "site_address": "12000 Pecos Rd, Henderson NV 89044",
+      "invoice_date": "2025-11-20",
+      "service_date": "2025-11-19",
+      "amount": 2950.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-71025"],
+      "gl_codes_distinct": ["Maintenance Expense - HVAC"],
+      "description_cleaned": "RTU-6 food court not cooling. Stage 1 compressor pulling high amps, tripping on overload. Low resistance to ground on windings. Replaced compressor, new liquid line drier, vacuum to 300 microns, charged per nameplate. Operating normally.",
+      "line_items": [
+        { "activity": "Labor", "description": "Compressor changeout", "qty": 6.5, "rate": 140, "amount": 910.00 },
+        { "activity": "Material", "description": "Scroll compressor 5-ton", "qty": 1, "rate": 1100, "amount": 1100.00 },
+        { "activity": "Material", "description": "Liquid line filter drier", "qty": 1, "rate": 90, "amount": 90.00 },
+        { "activity": "Material", "description": "R-410A refrigerant (25lb)", "qty": 1, "rate": 225, "amount": 225.00 },
+        { "activity": "Travel", "description": "Service vehicle + crane", "qty": 1, "rate": 300, "amount": 300.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.94
+    }
+  ]
+}

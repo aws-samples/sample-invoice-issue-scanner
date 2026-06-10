@@ -1,0 +1,144 @@
+{
+  "invoices": [
+    {
+      "invoice_id": "TEST-013",
+      "invoice_num": "RF-2201",
+      "vendor_raw": "Pacific Roofing Contractors",
+      "vendor_normalized": "PACIFIC_ROOFING",
+      "site_id": "WHS-330",
+      "site_address": "7700 NW Industrial Way, Portland OR 97210",
+      "invoice_date": "2025-10-20",
+      "service_date": "2025-10-18",
+      "amount": 4500.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-60010"],
+      "gl_codes_distinct": ["Capital Repair - Roof"],
+      "description_cleaned": "Emergency roof repair, active leak over shipping area. Removed damaged 10x12 TPO section. Applied new TPO membrane with heat-welded seams. New insulation board installed. Flood test confirmed watertight.",
+      "line_items": [
+        { "activity": "Labor", "description": "Roof repair crew (3 men)", "qty": 8, "rate": 165, "amount": 1320.00 },
+        { "activity": "Material", "description": "TPO membrane 10x12 section", "qty": 1, "rate": 850, "amount": 850.00 },
+        { "activity": "Material", "description": "Polyiso insulation board", "qty": 4, "rate": 110, "amount": 440.00 },
+        { "activity": "Material", "description": "Sealant and flashing", "qty": 1, "rate": 225, "amount": 225.00 },
+        { "activity": "Equipment", "description": "Hot-air welder rental", "qty": 1, "rate": 350, "amount": 350.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.92
+    },
+    {
+      "invoice_id": "TEST-014",
+      "invoice_num": "RF-2218",
+      "vendor_raw": "Pacific Roofing Contractors",
+      "vendor_normalized": "PACIFIC_ROOFING",
+      "site_id": "WHS-330",
+      "site_address": "7700 NW Industrial Way, Portland OR 97210",
+      "invoice_date": "2025-10-28",
+      "service_date": "2025-10-26",
+      "amount": 4200.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-60010"],
+      "gl_codes_distinct": ["Capital Repair - Roof"],
+      "description_cleaned": "Roof membrane repair over warehouse shipping dock. Leak during rain. Cut out deteriorated TPO approx 10x10, installed new membrane with welded laps. Replaced wet insulation. Sealant around penetrations. Water tested, no leaks.",
+      "line_items": [
+        { "activity": "Labor", "description": "Roofing crew", "qty": 7, "rate": 165, "amount": 1155.00 },
+        { "activity": "Material", "description": "TPO membrane sheet", "qty": 1, "rate": 780, "amount": 780.00 },
+        { "activity": "Material", "description": "Insulation board replacement", "qty": 3, "rate": 110, "amount": 330.00 },
+        { "activity": "Material", "description": "Sealant and flashing tape", "qty": 1, "rate": 250, "amount": 250.00 },
+        { "activity": "Equipment", "description": "Heat welder", "qty": 1, "rate": 350, "amount": 350.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.93
+    },
+    {
+      "invoice_id": "TEST-015",
+      "invoice_num": "GTS-1100",
+      "vendor_raw": "AllState Grease & Drain",
+      "vendor_normalized": "ALLSTATE_GREASE",
+      "site_id": "REST-88",
+      "site_address": "3401 S Lamar Blvd, Austin TX 78704",
+      "invoice_date": "2025-11-10",
+      "service_date": "2025-11-09",
+      "amount": 875.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-44010"],
+      "gl_codes_distinct": ["Maintenance Expense - Plumbing"],
+      "description_cleaned": "Scheduled grease trap pump-out. Pumped 150 gallon interior trap. Cleaned baffles, inspected walls for buildup. Trap in good condition. Disposed at licensed facility.",
+      "line_items": [
+        { "activity": "Service", "description": "Grease trap pump-out 150 gal", "qty": 1, "rate": 450, "amount": 450.00 },
+        { "activity": "Service", "description": "Baffle cleaning + inspection", "qty": 1, "rate": 175, "amount": 175.00 },
+        { "activity": "Disposal", "description": "Licensed grease disposal", "qty": 150, "rate": 1.25, "amount": 187.50 },
+        { "activity": "Travel", "description": "Pump truck", "qty": 1, "rate": 62.50, "amount": 62.50 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.96
+    },
+    {
+      "invoice_id": "TEST-016",
+      "invoice_num": "GTS-1112",
+      "vendor_raw": "AllState Grease & Drain",
+      "vendor_normalized": "ALLSTATE_GREASE",
+      "site_id": "REST-88",
+      "site_address": "3401 S Lamar Blvd, Austin TX 78704",
+      "invoice_date": "2025-11-15",
+      "service_date": "2025-11-14",
+      "amount": 925.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-44020"],
+      "gl_codes_distinct": ["Maintenance Expense - Plumbing"],
+      "description_cleaned": "Emergency grease trap service, drain backing up. Pumped 150 gal trap (full). Heavy grease buildup on baffles, scraped clean. Jetted downstream line to clear partial blockage. Trap operational.",
+      "line_items": [
+        { "activity": "Service", "description": "Emergency grease trap pump-out", "qty": 1, "rate": 550, "amount": 550.00 },
+        { "activity": "Service", "description": "Baffle scraping + cleaning", "qty": 1, "rate": 175, "amount": 175.00 },
+        { "activity": "Disposal", "description": "Grease disposal", "qty": 150, "rate": 1.25, "amount": 187.50 },
+        { "activity": "Travel", "description": "Pump truck", "qty": 1, "rate": 62.50, "amount": 62.50 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.94
+    },
+    {
+      "invoice_id": "TEST-017",
+      "invoice_num": "ELV-5501",
+      "vendor_raw": "Pacific Elevator Service",
+      "vendor_normalized": "PACIFIC_ELEVATOR",
+      "site_id": "TOWER-12",
+      "site_address": "600 California St, San Francisco CA 94108",
+      "invoice_date": "2025-10-05",
+      "service_date": "2025-10-04",
+      "amount": 1850.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-33100"],
+      "gl_codes_distinct": ["Maintenance Expense - Elevator"],
+      "description_cleaned": "Monthly PM elevator #2. Cleaned car top, checked leveling, adjusted door operators, lubricated rail guides. Tested emergency phone and fire service recall. Running smooth, no issues.",
+      "line_items": [
+        { "activity": "Labor", "description": "Elevator technician PM", "qty": 4, "rate": 185, "amount": 740.00 },
+        { "activity": "Labor", "description": "Helper", "qty": 4, "rate": 95, "amount": 380.00 },
+        { "activity": "Material", "description": "Lubricants and consumables", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Travel", "description": "Service van", "qty": 1, "rate": 85, "amount": 85.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.95
+    },
+    {
+      "invoice_id": "TEST-018",
+      "invoice_num": "ELV-5520",
+      "vendor_raw": "Pacific Elevator Service",
+      "vendor_normalized": "PACIFIC_ELEVATOR",
+      "site_id": "TOWER-12",
+      "site_address": "600 California St, San Francisco CA 94108",
+      "invoice_date": "2025-11-05",
+      "service_date": "2025-11-04",
+      "amount": 1850.00,
+      "status": "PENDING_APPROVAL",
+      "work_orders": ["WO-33200"],
+      "gl_codes_distinct": ["Maintenance Expense - Elevator"],
+      "description_cleaned": "Monthly PM elevator #2. Cleaned hoistway, verified leveling sensors, lubricated guide rails, adjusted door speeds. Tested emergency lighting, phone, and fire service mode. All normal.",
+      "line_items": [
+        { "activity": "Labor", "description": "Elevator tech monthly PM", "qty": 4, "rate": 185, "amount": 740.00 },
+        { "activity": "Labor", "description": "Helper", "qty": 4, "rate": 95, "amount": 380.00 },
+        { "activity": "Material", "description": "Lubricants and supplies", "qty": 1, "rate": 120, "amount": 120.00 },
+        { "activity": "Travel", "description": "Service van", "qty": 1, "rate": 85, "amount": 85.00 }
+      ],
+      "keyword_tags": { "has_keyword_issue": false, "has_keyword_revised": false },
+      "extraction_confidence": 0.96
+    }
+  ]
+}

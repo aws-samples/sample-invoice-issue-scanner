@@ -1,0 +1,14 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Binary files
+*.pdf binary
+*.zip binary
+*.pkl binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+
+# Lock files (generated, don't diff)
+uv.lock linguist-generated=true
+package-lock.json linguist-generated=true

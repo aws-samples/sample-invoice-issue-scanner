@@ -1,0 +1,55 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.production
+*.pkl
+function.zip
+layer.zip
+dist/
+.vite/
+.DS_Store
+.mcp.json
+.claude/
+
+# Package lock files (regenerated from package.json)
+package-lock.json
+
+# IDE / editor
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+*.js.map
+*.d.ts
+
+# OS files
+Thumbs.db
+
+# Generated docs (Word/PDF from pandoc scripts)
+*.docx
+*.pdf
+!prototype/ui/public/invoices/*.pdf
+!app/ui/public/invoices/*.pdf
+!PRIVATE/**/*.pdf
+
+# Generated data (regenerable via scripts)
+db/seed/invoices_generated.json
+
+# Deploy state and config (contains account-specific ARNs, endpoints)
+deploy/*_config.json
+deploy/config.yaml
+deploy/config.yaml.bak-*
+deploy/.bak-*/
+deploy/outputs.yaml
+deploy/.last_promote.json
+
+# Pipeline config (contains region/model IDs — regenerable)
+pipeline/pipeline_config.json
+
+# Generated access doc (contains real credentials and endpoints)
+docs/engineering/ACCESS.md
+
+# Private materials (internal discovery, requirements, blog drafts)
+PRIVATE/

@@ -23,7 +23,7 @@ _DEFAULTS = {
     },
     "models": {
         "embedding_model_id": "amazon.titan-embed-text-v2:0",
-        "llm_model_id": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+        "llm_model_id": "us.anthropic.claude-sonnet-4-6",
         "aws_region": "us-west-2",
     },
     "filters": {

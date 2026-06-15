@@ -19,7 +19,7 @@ flowchart TD
 
     subgraph AWS["AWS Cloud (us-west-2)"]
         Aurora["Aurora Serverless v2\n(PostgreSQL 16 + pgvector)\n🔒 SG: deployer IP only"]
-        Bedrock["Amazon Bedrock\n• Titan Embeddings v2\n• Claude Sonnet 4.5"]
+        Bedrock["Amazon Bedrock\n• Titan Embeddings v2\n• Claude Sonnet 4.6"]
         Secrets["Secrets Manager\n(DB credentials)"]
     end
 
@@ -62,7 +62,7 @@ flowchart LR
         end
         subgraph Bedrock["Amazon Bedrock"]
             Titan["Titan Embeddings v2\n• 1024-dim vectors\n• Called at ingestion"]
-            Claude["Claude Sonnet 4.5\n• Pass 2 analysis\n• Email generation"]
+            Claude["Claude Sonnet 4.6\n• Pass 2 analysis\n• Email generation"]
         end
         Secrets["Secrets Manager\n(DB credentials)"]
     end
@@ -90,9 +90,9 @@ flowchart LR
 | **FastAPI Server** | Laptop | `http://localhost:8000` | API orchestration — thin proxy to Aurora and Bedrock |
 | **Pipeline CLI** | Laptop | CLI (`uv run python -m pipeline.engine_c.orchestrator`) | Batch job — runs Pass 1 + Pass 2 for all candidate pairs |
 | **Pass 1 (vector math)** | Aurora (AWS) | SQL query via pgvector | `1 - (a.embedding <=> b.embedding)` executes on the database engine |
-| **Pass 2 (LLM analysis)** | Bedrock (AWS) | `bedrock.converse()` — Claude Sonnet 4.5 | Structured similarity analysis with JSON output |
+| **Pass 2 (LLM analysis)** | Bedrock (AWS) | `bedrock.converse()` — Claude Sonnet 4.6 | Structured similarity analysis with JSON output |
 | **Embeddings** | Bedrock (AWS) | `bedrock.invoke_model()` — Titan v2 | 1024-dim vectors generated at ingestion time |
-| **Email generation** | Bedrock (AWS) | `bedrock.converse()` — Claude Sonnet 4.5 | Vendor clarification email drafted from analysis context |
+| **Email generation** | Bedrock (AWS) | `bedrock.converse()` — Claude Sonnet 4.6 | Vendor clarification email drafted from analysis context |
 | **Data storage** | Aurora (AWS) | PostgreSQL 16 + pgvector | Invoices, embeddings, similarity results |
 | **Credentials** | Secrets Manager (AWS) | ARN-based lookup | DB username/password |
 
@@ -137,7 +137,7 @@ flowchart TD
 
     subgraph Bedrock2["Amazon Bedrock"]
         Titan["Titan Embeddings v2"]
-        Claude["Claude Sonnet 4.5"]
+        Claude["Claude Sonnet 4.6"]
     end
 
     subgraph Ingest["Ingestion Pipeline"]

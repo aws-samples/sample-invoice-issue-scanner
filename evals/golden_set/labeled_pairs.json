@@ -1,0 +1,78 @@
+{
+  "_metadata": {
+    "description": "Ground truth labeled invoice pairs for evaluation. Replace with your real data.",
+    "version": "1.0.0",
+    "last_updated": "2025-11-15",
+    "labeled_by": "AWS Solutions Architect (synthetic PoC data)",
+    "instructions": "Each pair has a known label. Run eval scripts to measure pipeline accuracy against these."
+  },
+  "pairs": [
+    {
+      "invoice_id_1": "CUSTOM-003",
+      "invoice_id_2": "CUSTOM-004",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Same RTU #5 gas valve replacement at LAKE-2200, same vendor, same work order, same amount ($2340), 2 days apart. Descriptions differ in wording but describe identical repair.",
+      "category": "same_work_different_wording",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [0.90, 1.0],
+      "expected_recommendation": "FLAG_FOR_REVIEW"
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-002",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor/site/cooler but different repairs: CUSTOM-001 is evaporator fan motor replacement, CUSTOM-002 is expansion valve (TXV) replacement on return visit. Different root cause, different parts, different labor.",
+      "category": "continuation_vs_duplicate",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [0.50, 0.75],
+      "expected_recommendation": "DISMISS"
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-003",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Different vendors (SUBTECH_HVAC vs PINNACLE_MECHANICAL), different sites (BRED-1 vs LAKE-2200), completely different equipment (walk-in cooler vs RTU). Should not even pass same_vendor/same_site filter.",
+      "category": "same_vendor_different_site",
+      "expected_phase1_pass": false,
+      "expected_phase2_score_range": [0.0, 0.30],
+      "expected_recommendation": "DISMISS"
+    },
+    {
+      "_comment": "PLACEHOLDER PAIRS BELOW — Replace with your real invoice data",
+      "invoice_id_1": "PLACEHOLDER-001",
+      "invoice_id_2": "PLACEHOLDER-002",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Example: Same quarterly HVAC PM service billed twice by same vendor, 1 week apart, nearly identical description and amount",
+      "category": "exact_duplicate",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [0.95, 1.0],
+      "expected_recommendation": "FLAG_FOR_REVIEW"
+    },
+    {
+      "invoice_id_1": "PLACEHOLDER-003",
+      "invoice_id_2": "PLACEHOLDER-004",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Example: Same vendor, same site, same equipment (AHU-3) but one is belt replacement and other is motor bearing replacement — different components, different work",
+      "category": "same_equipment_different_service",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [0.55, 0.75],
+      "expected_recommendation": "DISMISS"
+    },
+    {
+      "invoice_id_1": "PLACEHOLDER-005",
+      "invoice_id_2": "PLACEHOLDER-006",
+      "label": "ambiguous",
+      "confidence": "medium",
+      "reason": "Example: Same vendor/site, overlapping service dates, same equipment, similar description but amount differs by 30%. Could be a corrected re-submission or additional work discovered during repair.",
+      "category": "same_work_different_amount",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [0.70, 0.90],
+      "expected_recommendation": "NEEDS_CLARIFICATION"
+    }
+  ]
+}

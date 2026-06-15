@@ -52,4 +52,4 @@ pipeline/pipeline_config.json
 docs/engineering/ACCESS.md
 
 # Private materials (internal discovery, requirements, blog drafts)
-PRIVATE/
+# PRIVATE/ is tracked here (internal GitLab) — exclude when mirroring to public GitHub

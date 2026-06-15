@@ -26,7 +26,7 @@ uv run python -m pipeline.engine_c.orchestrator
 
 This executes:
 1. **Pass 1** — pgvector cosine similarity finds candidate pairs (threshold >= 0.50)
-2. **Pass 2** — Claude Sonnet 4.5 analyzes surviving pairs with structured JSON output (threshold >= 0.85)
+2. **Pass 2** — Claude Sonnet 4.6 analyzes surviving pairs with structured JSON output (threshold >= 0.85)
 3. Results are written to the `similarity_results` table in Aurora
 
 ## Configuration
@@ -39,7 +39,7 @@ All tunable parameters are in `pipeline_config.json`:
 | `pass2_ai_score` | 0.85 | Minimum Claude score to flag for review |
 | `lookback_days` | 365 (PoC) / 90 (prod) | How far back to compare invoices |
 | `embedding_model_id` | `amazon.titan-embed-text-v2:0` | Amazon Bedrock model for embeddings |
-| `llm_model_id` | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | Amazon Bedrock model for Pass 2 |
+| `llm_model_id` | `us.anthropic.claude-sonnet-4-6-20260515-v1:0` | Amazon Bedrock model for Pass 2 |
 
 ## Key design decisions
 

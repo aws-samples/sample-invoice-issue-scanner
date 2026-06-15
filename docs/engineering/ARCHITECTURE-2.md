@@ -231,7 +231,7 @@ sequenceDiagram
     participant User as Approver (Browser)
     participant UI as React UI
     participant API as FastAPI Server
-    participant Bedrock as Amazon Bedrock<br/>(Claude Sonnet 4.5)
+    participant Bedrock as Amazon Bedrock<br/>(Claude Sonnet 4.6)
 
     User->>UI: Click "Request Vendor Clarification"
     activate UI
@@ -247,7 +247,7 @@ sequenceDiagram
 
     API->>Bedrock: bedrock.converse()
     activate Bedrock
-    Note right of API: modelId: claude-sonnet-4-5<br/>maxTokens: 1024<br/>temperature: 0.3
+    Note right of API: modelId: claude-sonnet-4-6<br/>maxTokens: 1024<br/>temperature: 0.3
 
     Bedrock->>Bedrock: Generate professional email<br/>citing actual equipment,<br/>dates, amounts, repairs
     Bedrock-->>API: { content: [{ text: "Subject: ..." }] }
@@ -312,7 +312,7 @@ flowchart TD
     end
 
     subgraph Pass2Cost["Pass 2 (Paid — Bedrock LLM)"]
-        LLM["Claude Sonnet 4.5\n~5 pairs analyzed per run"]
+        LLM["Claude Sonnet 4.6\n~5 pairs analyzed per run"]
     end
 
     All -->|"~75% eliminated"| V
@@ -667,7 +667,7 @@ Each layer is progressively more expensive but more accurate. You only pay the e
 
 ### Q: What model is used for Pass 2 analysis and email generation?
 
-**Claude Sonnet 4.5** on Amazon Bedrock (cross-region inference profile: `us.anthropic.claude-sonnet-4-5-20250929-v1:0`).
+**Claude Sonnet 4.6** on Amazon Bedrock (cross-region inference profile: `us.anthropic.claude-sonnet-4-6-20260515-v1:0`).
 
 | Use case | Temperature | Max tokens | Rationale |
 |---|---|---|---|

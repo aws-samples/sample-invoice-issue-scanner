@@ -134,7 +134,7 @@ Follow [demo-script.md](../demo/demo-script.md) for a guided walkthrough coverin
 └──────────────────────────┘         └───────────────────────────────────────────────┘
 ```
 
-Runs the live two-pass detection pipeline: pgvector embeddings (Pass 1) + Claude Sonnet 4.5 analysis (Pass 2) against a real Aurora database.
+Runs the live two-pass detection pipeline: pgvector embeddings (Pass 1) + Claude Sonnet 4.6 analysis (Pass 2) against a real Aurora database.
 
 ### Additional prerequisites
 
@@ -142,7 +142,7 @@ Runs the live two-pass detection pipeline: pgvector embeddings (Pass 1) + Claude
 |---|---|
 | **AWS CLI** | Configured with credentials (`aws configure`) |
 | **AWS Account** | `us-west-2` region with permissions for: Amazon RDS, AWS Secrets Manager, Amazon Bedrock, AWS Lambda, Amazon API Gateway, Amazon S3, Amazon CloudFront, Amazon EC2, AWS IAM |
-| **Amazon Bedrock models** | Enable in [Amazon Bedrock Console](https://console.aws.amazon.com/bedrock/): **Amazon Titan Embeddings v2** (`amazon.titan-embed-text-v2:0`) + **Claude Sonnet 4.5** (`us.anthropic.claude-sonnet-4-5-20250929-v1:0`) |
+| **Amazon Bedrock models** | Enable in [Amazon Bedrock Console](https://console.aws.amazon.com/bedrock/): **Amazon Titan Embeddings v2** (`amazon.titan-embed-text-v2:0`) + **Claude Sonnet 4.6** (`us.anthropic.claude-sonnet-4-6-20260515-v1:0`) |
 
 ### Step 1: Install dependencies
 
@@ -282,7 +282,7 @@ You're deploying for the first time — either as the initial deployer on a shar
 - AWS CLI configured with credentials for the target account
 - `deploy/config.yaml` filled in with your account ID, region, and preferences (Step 2 above)
 - IAM permissions: Amazon RDS, Amazon EC2, AWS Lambda, Amazon S3, Amazon EventBridge, AWS IAM, AWS Secrets Manager, AWS SSM, Amazon Bedrock
-- Amazon Bedrock model access enabled: **Amazon Titan Embeddings v2** + **Claude Sonnet 4.5** (see [Amazon Bedrock Console](https://console.aws.amazon.com/bedrock/))
+- Amazon Bedrock model access enabled: **Amazon Titan Embeddings v2** + **Claude Sonnet 4.6** (see [Amazon Bedrock Console](https://console.aws.amazon.com/bedrock/))
 
 **Steps:**
 
@@ -372,7 +372,7 @@ uv run python -m pipeline.engine_c.orchestrator
 This runs:
 
 1. **Pass 1** — pgvector cosine similarity finds candidate pairs (threshold >= 0.50)
-2. **Pass 2** — Claude Sonnet 4.5 analyzes surviving pairs with structured JSON output
+2. **Pass 2** — Claude Sonnet 4.6 analyzes surviving pairs with structured JSON output
 
 Results are written to the `similarity_results` table.
 
@@ -398,8 +398,8 @@ python app/start_servers.py
 │       │                               │       │                                      │
 │       │ boto3 (HTTPS) ──────────────────────────→ Bedrock                            │
 │       │                               │       │    • Titan Embed v2 (ingestion)      │
-│  Pipeline CLI (uv run ...)            │       │    • Claude Sonnet 4.5 (Pass 2)      │
-│       │ boto3 + psycopg2 ───────────────────────→  • Claude Sonnet 4.5 (email gen)   │
+│  Pipeline CLI (uv run ...)            │       │    • Claude Sonnet 4.6 (Pass 2)      │
+│       │ boto3 + psycopg2 ───────────────────────→  • Claude Sonnet 4.6 (email gen)   │
 │                                       │       │                                      │
 │                                       │       │  Secrets Manager (DB credentials)    │
 └───────────────────────────────────────┘       └──────────────────────────────────────┘
@@ -411,9 +411,9 @@ python app/start_servers.py
 | FastAPI Server | Laptop (:8000) | Thin orchestration — proxies queries to Amazon Aurora and Amazon Bedrock |
 | Pipeline CLI | Laptop (batch) | Runs Pass 1 + Pass 2 for all candidate pairs |
 | Pass 1 (cosine) | Amazon Aurora (AWS) | Vector math executes inside PostgreSQL via pgvector |
-| Pass 2 (LLM) | Amazon Bedrock (AWS) | Claude Sonnet 4.5 structured analysis |
+| Pass 2 (LLM) | Amazon Bedrock (AWS) | Claude Sonnet 4.6 structured analysis |
 | Embeddings | Amazon Bedrock (AWS) | Amazon Titan v2 generates 1024-dim vectors at ingestion |
-| Email generation | Amazon Bedrock (AWS) | Claude Sonnet 4.5 drafts vendor clarification emails |
+| Email generation | Amazon Bedrock (AWS) | Claude Sonnet 4.6 drafts vendor clarification emails |
 
 Your laptop is a **thin orchestration layer**. All heavy compute (vector search, LLM inference, data persistence) runs in AWS.
 
@@ -666,7 +666,7 @@ aws ec2 delete-vpc-endpoints --vpc-endpoint-ids <bedrock-vpce-id> <secretsmanage
 | Lambda timeout on Amazon Bedrock calls | VPC endpoints required — `deploy_s3_inbox.py` creates them automatically |
 | Lambda timeout on Secrets Manager | VPC endpoints must cover ALL Lambda subnets/AZs. If Lambda has 4 subnets across 4 AZs but the endpoint only covers 3, requests from the missing AZ will hang. Fix: `aws ec2 modify-vpc-endpoint --vpc-endpoint-id <id> --add-subnet-ids <missing-subnet>` |
 | S3 upload "Failed to fetch" (CORS) | The deploy script configures CORS automatically. If you add a new origin, re-run the script |
-| Pass 2 returns empty analysis | Verify Claude Sonnet 4.5 model access is enabled |
+| Pass 2 returns empty analysis | Verify Claude Sonnet 4.6 model access is enabled |
 | Port 3000/8000 already in use | `python prototype/kill_ports.py` or kill the process manually |
 
 **Manual SG fix** (if your IP changed after initial deploy):
@@ -719,9 +719,9 @@ Ensure the following models are enabled in your Amazon Bedrock console:
 | Model | Model ID | Purpose |
 |---|---|---|
 | Amazon Titan Text Embeddings v2 | `amazon.titan-embed-text-v2:0` | Pass 1: Generate 1024-dim embeddings |
-| Claude Sonnet 4.5 (inference profile) | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | Pass 2: Structured similarity analysis |
+| Claude Sonnet 4.6 (inference profile) | `us.anthropic.claude-sonnet-4-6-20260515-v1:0` | Pass 2: Structured similarity analysis |
 
-> Claude Sonnet 4.5 uses inference profiles with the `us.` prefix for cross-region routing. The model ID lives in `pipeline/pipeline_config.json` — swap to a different model without code changes.
+> Claude Sonnet 4.6 uses inference profiles with the `us.` prefix for cross-region routing. The model ID lives in `pipeline/pipeline_config.json` — swap to a different model without code changes.
 
 ---
 

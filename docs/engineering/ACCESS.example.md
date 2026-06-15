@@ -102,7 +102,7 @@ After step 5, open `docs/engineering/ACCESS.md` — it has all URLs, credentials
 | Model | ID |
 |-------|-----|
 | Titan Embeddings v2 | `amazon.titan-embed-text-v2:0` |
-| Claude Sonnet 4 | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` |
+| Claude Sonnet 4.6 | `us.anthropic.claude-sonnet-4-6-20260515-v1:0` |
 
 ---
 

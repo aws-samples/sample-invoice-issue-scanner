@@ -229,6 +229,12 @@ def create_lambda_role(iam_client) -> str:
     for policy_arn in policies:
         iam_client.attach_role_policy(RoleName=ROLE_NAME, PolicyArn=policy_arn)
 
+    # Read model IDs from pipeline config (single source of truth)
+    pipeline_config = json.loads((PROJECT_ROOT / "pipeline" / "pipeline_config.json").read_text())
+    models = pipeline_config.get("models", {})
+    embedding_model = models.get("embedding_model_id", "amazon.titan-embed-text-v2:0")
+    llm_model = models.get("llm_model_id", "us.anthropic.claude-sonnet-4-6-20260515-v1:0")
+
     # Inline policy for Amazon Bedrock + AWS Secrets Manager + VPC networking
     inline_policy = {
         "Version": "2012-10-17",
@@ -237,8 +243,8 @@ def create_lambda_role(iam_client) -> str:
                 "Effect": "Allow",
                 "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
                 "Resource": [
-                    f"arn:aws:bedrock:{REGION}::foundation-model/amazon.titan-embed-text-v2:0",
-                    f"arn:aws:bedrock:{REGION}::foundation-model/us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+                    f"arn:aws:bedrock:{REGION}::foundation-model/{embedding_model}",
+                    f"arn:aws:bedrock:{REGION}::foundation-model/{llm_model}",
                 ],
             },
             {
@@ -373,8 +379,6 @@ def get_vpc_config() -> dict:
             for g in ep.get("Groups", []):
                 endpoint_sgs.add(g["GroupId"])
     for ep_sg in endpoint_sgs:
-        if ep_sg == lambda_sg:
-            continue
         try:
             ec2.authorize_security_group_ingress(
                 GroupId=ep_sg,
@@ -399,12 +403,20 @@ def create_lambda_function(lambda_client, role_arn: str, layer_arn: str) -> str:
     """Create or update Lambda function. Returns function ARN."""
     aurora_config = json.loads(AURORA_CONFIG_PATH.read_text())
 
+    pipeline_config = json.loads((PROJECT_ROOT / "pipeline" / "pipeline_config.json").read_text())
+    models = pipeline_config.get("models", {})
+    thresholds = pipeline_config.get("thresholds", {})
+
     env_vars = {
         "AURORA_SECRET_ARN": aurora_config["secret_arn"],
         "AURORA_CLUSTER_ENDPOINT": aurora_config["cluster_endpoint"],
         "AURORA_PORT": str(aurora_config["port"]),
         "AURORA_DATABASE": aurora_config["database"],
         "AWS_REGION_NAME": aurora_config["region"],
+        "EMBEDDING_MODEL_ID": models.get("embedding_model_id", "amazon.titan-embed-text-v2:0"),
+        "LLM_MODEL_ID": models.get("llm_model_id", "us.anthropic.claude-sonnet-4-6-20260515-v1:0"),
+        "PASS1_THRESHOLD": str(thresholds.get("pass1_cosine", 0.50)),
+        "PASS2_THRESHOLD": str(thresholds.get("pass2_ai_score", 0.85)),
     }
 
     # Add S3 inbox config if deployed
@@ -415,12 +427,14 @@ def create_lambda_function(lambda_client, role_arn: str, layer_arn: str) -> str:
         env_vars["S3_INPUT_PREFIX"] = s3c.get("input_prefix", "input/")
         env_vars["S3_PROCESSED_PREFIX"] = s3c.get("processed_prefix", "processed/")
 
-    # Add CORS origin from frontend config if deployed
+    # Add CORS origins: localhost for dev + CloudFront if deployed
+    cors_origins = ["http://localhost:3000"]
     frontend_config_path = PROJECT_ROOT / "deploy" / "frontend_config.json"
     if frontend_config_path.exists():
         fc = json.loads(frontend_config_path.read_text())
         if fc.get("url"):
-            env_vars["CORS_ORIGIN"] = fc["url"]
+            cors_origins.append(fc["url"])
+    env_vars["CORS_ORIGIN"] = ",".join(cors_origins)
 
     # Get VPC config so Lambda can reach Aurora
     print("  Configuring VPC attachment (same VPC as Aurora)...")
@@ -493,6 +507,20 @@ def create_api_gateway(apigw_client, function_arn: str) -> str:
         api_id = existing[0]["ApiId"]
         api_url = existing[0]["ApiEndpoint"]
         print(f"  API Gateway exists: {api_url}")
+        # Ensure Lambda invoke permission exists (may have been lost on function recreate)
+        lambda_client = get_session().client("lambda", region_name=REGION)
+        try:
+            lambda_client.add_permission(
+                FunctionName=FUNCTION_NAME,
+                StatementId="apigateway-invoke",
+                Action="lambda:InvokeFunction",
+                Principal="apigateway.amazonaws.com",
+                SourceArn=f"arn:aws:execute-api:{REGION}:{account_id}:{api_id}/*",
+            )
+            print("  Re-added API Gateway invoke permission")
+        except ClientError as e:
+            if "ResourceConflictException" not in str(e):
+                raise
         return api_url
 
     # Create HTTP API with Lambda proxy

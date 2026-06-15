@@ -50,11 +50,17 @@ def get_db_connection():
 
 
 def apply_schema(conn):
-    """Apply database schema and clear existing seed data."""
+    """Apply database schema, run migrations, and clear existing seed data."""
     print("[Schema] Applying schema...")
     schema_sql = SCHEMA_PATH.read_text()
+    migrations_dir = SCHEMA_PATH.parent / "migrations"
     with conn.cursor() as cur:
         cur.execute(schema_sql)
+        # Apply migrations in order
+        if migrations_dir.exists():
+            for migration in sorted(migrations_dir.glob("*.sql")):
+                cur.execute(migration.read_text())
+        # Truncate all tables (safe now that migrations have run)
         cur.execute("TRUNCATE similarity_results, ingest_log, invoices CASCADE;")
     conn.commit()
     print("[Schema] Done (tables truncated).")

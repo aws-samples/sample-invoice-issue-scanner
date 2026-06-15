@@ -59,6 +59,9 @@ api_url = lam.get("api_url", "NOT DEPLOYED")
 password = app_cfg.get("password", "<NOT SET>")
 username = app_cfg.get("username", "admin")
 
+pipeline_config_path = PROJECT_ROOT / "pipeline" / "pipeline_config.json"
+models = json.loads(pipeline_config_path.read_text()).get("models", {}) if pipeline_config_path.exists() else {}
+
 doc = f"""# AWS Resources & Access Reference
 
 > **Auto-generated** by `deploy/generate_access_doc.py` from `config.yaml` + `outputs.yaml`.
@@ -140,8 +143,8 @@ doc = f"""# AWS Resources & Access Reference
 
 | Model | ID |
 |-------|-----|
-| Titan Embeddings v2 | `amazon.titan-embed-text-v2:0` |
-| Claude Sonnet 4 | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` |
+| Titan Embeddings v2 | `{models.get("embedding_model_id", "amazon.titan-embed-text-v2:0")}` |
+| Claude (LLM) | `{models.get("llm_model_id", "")}` |
 
 ---
 

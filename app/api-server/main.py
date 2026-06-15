@@ -37,9 +37,9 @@ _cors_origins = [
     "http://localhost:3004",
     "http://localhost:5173",
 ]
-# Lambda: CORS origin from env var set during deploy
+# Lambda: CORS origin(s) from env var set during deploy (comma-separated)
 if _os.environ.get("CORS_ORIGIN"):
-    _cors_origins.append(_os.environ["CORS_ORIGIN"])
+    _cors_origins.extend(o.strip() for o in _os.environ["CORS_ORIGIN"].split(","))
 # Local dev: read from frontend_config.json if present
 else:
     _frontend_config = PROJECT_ROOT / "deploy" / "frontend_config.json"

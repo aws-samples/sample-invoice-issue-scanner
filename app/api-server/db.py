@@ -37,6 +37,7 @@ def init_pool(min_conn: int = 2, max_conn: int = 10):
         user=secret["username"],
         password=secret["password"],
         sslmode="require",
+        connect_timeout=10,
     )
 
 

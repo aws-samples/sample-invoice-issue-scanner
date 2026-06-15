@@ -53,7 +53,7 @@ flowchart LR
 **Two-Pass Detection:**
 
 1. **Pass 1** — Pre-filter: pgvector cosine similarity finds candidate pairs (threshold >= 0.50). Cost: near-zero (SQL only).
-2. **Pass 2** — Claude Sonnet 4.5 analyzes surviving pairs with structured JSON output (threshold >= 0.85). Only runs on candidates that pass the pre-filter.
+2. **Pass 2** — Claude Sonnet 4.6 analyzes surviving pairs with structured JSON output (threshold >= 0.85). Only runs on candidates that pass the pre-filter.
 
 Result: ~85% cost reduction vs. running LLM on all pairs.
 
@@ -63,7 +63,7 @@ Result: ~85% cost reduction vs. running LLM on all pairs.
 |---|---|---|
 | React UI + FastAPI | **Your laptop** (localhost) | Thin orchestration layer — UI rendering + API routing |
 | Pass 1 (vector cosine) | **Aurora (AWS)** | pgvector math executes inside PostgreSQL |
-| Pass 2 (LLM analysis) | **Amazon Bedrock (AWS)** | Claude Sonnet 4.5 structured analysis |
+| Pass 2 (LLM analysis) | **Amazon Bedrock (AWS)** | Claude Sonnet 4.6 structured analysis |
 | Embeddings | **Amazon Bedrock (AWS)** | Amazon Titan v2 generates vectors at ingestion |
 | Data storage | **Amazon Aurora (AWS)** | PostgreSQL 16 — invoices, embeddings, results |
 
@@ -204,7 +204,7 @@ inv-mgmt/
 | Serverless Wrapper | Mangum (Lambda adapter for FastAPI) |
 | Database | Aurora Serverless v2 (PostgreSQL 16 + pgvector) |
 | Embeddings | Amazon Titan Text Embeddings v2 (1024-dim) |
-| LLM | Claude Sonnet 4.5 on Amazon Bedrock |
+| LLM | Claude Sonnet 4.6 on Amazon Bedrock |
 | Infrastructure | Lambda + API Gateway + S3 + CloudFront |
 | Package Manager | uv (Python) + npm (Node) |
 

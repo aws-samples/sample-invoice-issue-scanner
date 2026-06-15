@@ -11,12 +11,13 @@ from strands.models.bedrock import BedrockModel
 
 from agent.system_prompt import SYSTEM_PROMPT
 from agent.tools import ALL_TOOLS
+from pipeline.config import LLM_MODEL_ID, AWS_REGION
 
 
 def create_agent() -> Agent:
     model = BedrockModel(
-        model_id="global.anthropic.claude-sonnet-4-20250514-v1:0",
-        region_name="us-west-2",
+        model_id=LLM_MODEL_ID,
+        region_name=AWS_REGION,
     )
     return Agent(
         model=model,

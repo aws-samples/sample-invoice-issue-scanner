@@ -255,7 +255,7 @@ End
 
 | Area | PoC | Production | Action Required |
 |---|---|---|---|
-| Model | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | Same or Opus 4 (via inference profile) for higher accuracy | Enable model access in target account |
+| Model | `us.anthropic.claude-sonnet-4-6-20260515-v1:0` | Same or Opus 4.6 (via inference profile) for higher accuracy | Enable model access in target account |
 | Embeddings | `amazon.titan-embed-text-v2:0` (on-demand) | Same (on-demand is fine at 150 inv/day) | No change needed |
 | Access | Direct from dev machine | Lambda with VPC endpoint to Bedrock | Create `com.amazonaws.<region>.bedrock-runtime` interface endpoint |
 | Rate limits | Default (on-demand) | Monitor `ThrottlingException`; batch mode smooths demand spikes | Add CloudWatch alarm on throttle count |
@@ -329,10 +329,12 @@ End
 
 ### Current Cost Profile
 
+> Pricing effective as of **June 2026** — verify at [Amazon Bedrock Pricing](https://aws.amazon.com/bedrock/pricing/) before quoting to customers. For actual dollar amounts, see [PRIVATE/pricing/poc-cost-estimate.md](../../PRIVATE/pricing/poc-cost-estimate.md).
+
 | Step | Model | Calls/run | Relative Cost |
 |------|-------|-----------|---------------|
 | Embedding | Titan v2 (1024-dim) | 150/day | Negligible |
-| Pass 2 | Claude Sonnet 4.5 | ~15-30/day | Dominant (95%+ of Bedrock spend) |
+| Pass 2 | Claude Sonnet 4.6 | ~15-30/day | Dominant (95%+ of Bedrock spend) |
 
 Sonnet is the primary cost driver. Embeddings are negligible.
 
@@ -340,9 +342,9 @@ Sonnet is the primary cost driver. Embeddings are negligible.
 
 | Task | Current Model | Downgrade Candidate | Savings | Tradeoff |
 |------|---------------|---------------------|---------|----------|
-| Pass 2 (analysis) | Sonnet 4.5 | Haiku 4.5 | 10-20x | May miss subtle near-duplicates |
-| Pass 2 (analysis) | Sonnet 4.5 | Sonnet 4 (no extended thinking) | 2-3x | Likely sufficient for structured comparison |
-| Email generation | Sonnet 4.5 | Haiku 4.5 | 10-20x | Formulaic task — Haiku is fine |
+| Pass 2 (analysis) | Sonnet 4.6 | Haiku 4.5 | ~3x | May miss subtle near-duplicates |
+| Pass 2 (analysis) | Sonnet 4.6 | Opus 4.6 (upgrade) | 1.7x more expensive | Best reasoning on ambiguous cases |
+| Email generation | Sonnet 4.6 | Haiku 4.5 | ~3x | Formulaic task — Haiku is fine |
 | Embedding | Titan v2 1024-dim | Titan v2 512-dim | 50% storage | Minor recall loss at high thresholds |
 
 ### Recommended: Tiered Model Architecture

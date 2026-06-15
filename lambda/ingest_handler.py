@@ -29,14 +29,12 @@ from psycopg2.extras import execute_values
 # Allow imports from project root when packaged in Lambda
 sys.path.insert(0, str(Path(__file__).parent))
 
-EMBEDDING_MODEL_ID = os.environ.get("EMBEDDING_MODEL_ID", "amazon.titan-embed-text-v2:0")
+EMBEDDING_MODEL_ID = os.environ["EMBEDDING_MODEL_ID"]
+LLM_MODEL_ID = os.environ["LLM_MODEL_ID"]
 REGION = os.environ.get("AWS_REGION_NAME", "us-west-2")
 PROCESSED_PREFIX = os.environ.get("S3_PROCESSED_PREFIX", "processed/")
-
-# Pipeline thresholds
 PASS1_THRESHOLD = float(os.environ.get("PASS1_THRESHOLD", "0.50"))
 PASS2_THRESHOLD = float(os.environ.get("PASS2_THRESHOLD", "0.85"))
-LLM_MODEL_ID = os.environ.get("LLM_MODEL_ID", "us.anthropic.claude-sonnet-4-5-20250929-v1:0")
 
 
 def get_db_connection():

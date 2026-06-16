@@ -4,6 +4,7 @@
 """Shared fixtures and utilities for the evaluation suite."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -79,6 +80,45 @@ def get_invoice(conn, invoice_id: str) -> dict | None:
             return None
         columns = [desc[0] for desc in cur.description]
         return dict(zip(columns, cur.fetchone()))
+
+
+def generate_explanation(results_json: dict, eval_type: str) -> str:
+    """Call Claude to generate a plain-English narrative of eval results.
+
+    Args:
+        results_json: The eval results dict (metrics, pairs, scores, etc.)
+        eval_type: One of 'phase1_recall', 'threshold_sweep', 'phase2_accuracy', etc.
+    """
+    from pipeline.config import LLM_MODEL_ID, AWS_REGION, get_boto3_session
+
+    bedrock = get_boto3_session().client("bedrock-runtime", region_name=AWS_REGION)
+
+    system_prompt = (
+        "You are an AI evaluation analyst explaining results to a non-technical facilities management team. "
+        "They manage HVAC invoice processing and need to understand whether their duplicate detection pipeline is working. "
+        "Write a clear narrative (3-5 paragraphs) that explains:\n"
+        "1. What was tested and why it matters (in business terms — missed duplicates = paying vendors twice)\n"
+        "2. The key findings — what passed, what failed, any risks\n"
+        "3. Specific action items if something needs attention\n"
+        "Use plain English. Avoid jargon like 'cosine similarity' — say 'similarity score' instead. "
+        "Reference specific invoice pairs by ID when highlighting interesting findings. "
+        "End with a one-line verdict: is the system ready, or does it need tuning?"
+    )
+
+    user_prompt = (
+        f"Here are the results from running the '{eval_type}' evaluation on our invoice duplicate detection pipeline.\n\n"
+        f"```json\n{json.dumps(results_json, indent=2, default=str)}\n```\n\n"
+        "Please explain these results to the facilities management team."
+    )
+
+    response = bedrock.converse(
+        modelId=LLM_MODEL_ID,
+        messages=[{"role": "user", "content": [{"text": user_prompt}]}],
+        system=[{"text": system_prompt}],
+        inferenceConfig={"maxTokens": 1024, "temperature": 0.3},
+    )
+
+    return response["output"]["message"]["content"][0]["text"]
 
 
 def compute_cosine_similarity(conn, id1: str, id2: str) -> float | None:

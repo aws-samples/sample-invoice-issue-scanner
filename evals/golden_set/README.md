@@ -34,28 +34,33 @@ of all evaluations — without accurate labels, metrics are meaningless.
 
 ## Categories (for stratified metrics)
 
-| Category | What It Tests |
-|----------|--------------|
-| `same_work_different_wording` | Tests embedding robustness — same job, different description |
-| `same_equipment_different_service` | Tests Phase 2 discrimination — same asset, different repair |
-| `same_vendor_different_site` | Should never match (same_site filter) — sanity check |
-| `same_work_different_amount` | Tests whether amount differences flag correctly |
-| `continuation_vs_duplicate` | Hardest case — return visit for related issue vs re-billing |
-| `exact_duplicate` | Verbatim or near-verbatim (easy positive, sanity check) |
+| Category | Label | What It Tests |
+|----------|-------|--------------|
+| `same_work_different_wording` | duplicate | Embedding robustness — same job, different description |
+| `resubmission_abbreviated` | duplicate | Re-submitted invoice with shortened text |
+| `warranty_repeat_same_part` | duplicate | Same part replaced under warranty — economically a duplicate |
+| `continuation_vs_duplicate` | legitimate | Hardest case — return visit for related issue vs re-billing |
+| `same_vendor_different_equipment` | legitimate | Same vendor/site but work on different assets |
+| `different_vendor_different_site` | legitimate | Different vendor AND site — should never match |
+| `same_equipment_different_repair` | legitimate | Same asset, clearly different repair type |
+| `related_but_separate_repairs` | legitimate | Related symptoms but distinct root causes |
+| `similar_repair_different_unit` | ambiguous | Same type of repair but on different equipment unit |
+| `legitimate_repeat_same_repair` | legitimate | Same repair legitimately repeated (e.g., scheduled PM) |
+| `same_unit_different_component` | ambiguous | Same unit but different component serviced |
 
 ## How to Add Pairs
 
 1. Identify pairs from your real invoice data where you **know** the answer
 2. Get confirmation from an invoice approver (domain expert)
 3. Add to `labeled_pairs.json` following the schema
-4. Run `uv run python evals/eval_phase1_recall.py` to verify pairs exist in DB
+4. Run `uv run python evals/scripts/eval_phase1_recall.py` to verify pairs exist in DB
 5. Commit and track metrics over time
 
 ## Minimum Golden Set Size
 
 | Stage | Minimum | Recommended |
 |-------|---------|-------------|
-| Initial (EBA) | 15-20 pairs | Enough to validate thresholds |
+| Initial (PoC) | 15-20 pairs | Enough to validate thresholds |
 | Production pilot | 50+ pairs | Statistically meaningful metrics |
 | Steady state | 100+ pairs | Stratified by category |
 

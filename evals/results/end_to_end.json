@@ -1,0 +1,296 @@
+{
+  "eval": "end_to_end",
+  "thresholds": {
+    "pass1": 0.5,
+    "pass2": 0.85
+  },
+  "metrics": {
+    "e2e_recall": 0.8,
+    "e2e_precision": 1.0,
+    "cost_savings_ratio": 0.2143,
+    "avg_latency_s": 9.85,
+    "phase2_calls": 11,
+    "total_pairs": 14,
+    "flagged_count": 4,
+    "missed_duplicates": 1
+  },
+  "results": [
+    {
+      "invoice_id_1": "CUSTOM-003",
+      "invoice_id_2": "CUSTOM-004",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Same RTU #5 gas valve replacement at LAKE-2200, same vendor, same work order (WO-86341), same amount ($2340), 2 days apart. Descriptions differ in wording but describe identical repair.",
+      "category": "same_work_different_wording",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.9,
+        1.0
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.5273,
+      "phase1_pass": true,
+      "ai_score": 0.96,
+      "final_recommendation": "FLAG_FOR_REVIEW",
+      "flagged": true,
+      "latency_s": 12.42
+    },
+    {
+      "invoice_id_1": "CUSTOM-007",
+      "invoice_id_2": "CUSTOM-008",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Same RTU #5 inducer motor replacement at LAKE-2200, same vendor, same WO (WO-87102), same amount ($1890), same service date. One uses technical terms (inducer motor, pressure switch) while other uses layman terms (draft inducer blower, vacuum switch).",
+      "category": "same_work_different_wording",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.85,
+        1.0
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.6078,
+      "phase1_pass": true,
+      "ai_score": 0.96,
+      "final_recommendation": "FLAG_FOR_REVIEW",
+      "flagged": true,
+      "latency_s": 12.94
+    },
+    {
+      "invoice_id_1": "CUSTOM-005",
+      "invoice_id_2": "CUSTOM-009",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Same walk-in freezer #1 condenser fan motor replacement at BRED-1, same vendor, same WO (WO-44890), same amount ($1650), same service date. Different invoice numbers and wording but identical work.",
+      "category": "same_work_different_wording",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.85,
+        1.0
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.5494,
+      "phase1_pass": true,
+      "ai_score": 0.97,
+      "final_recommendation": "FLAG_FOR_REVIEW",
+      "flagged": true,
+      "latency_s": 10.59
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-006",
+      "label": "duplicate",
+      "confidence": "high",
+      "reason": "Same walk-in cooler #3 evaporator fan motor replacement at BRED-1, same vendor, same WO (WO-44521), same amount ($1875), same service date. CUSTOM-006 is a re-submitted invoice 2 weeks later with abbreviated descriptions.",
+      "category": "resubmission_abbreviated",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.85,
+        1.0
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.7159,
+      "phase1_pass": true,
+      "ai_score": 0.97,
+      "final_recommendation": "FLAG_FOR_REVIEW",
+      "flagged": true,
+      "latency_s": 11.2
+    },
+    {
+      "invoice_id_1": "CUSTOM-003",
+      "invoice_id_2": "CUSTOM-010",
+      "label": "duplicate",
+      "confidence": "medium",
+      "reason": "Same RTU #5 gas valve at LAKE-2200, same vendor, same part (Honeywell VR8205A). Different WOs and 6 weeks apart. However CUSTOM-010 explicitly references that the previous valve (WO-86341) failed prematurely \u00e2\u20ac\u201d this is a warranty/recall situation, not a new problem. Both charge for the same valve replacement.",
+      "category": "warranty_repeat_same_part",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.7,
+        0.9
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.8,
+      "phase1_pass": true,
+      "ai_score": 0.62,
+      "final_recommendation": "NEEDS_CLARIFICATION",
+      "flagged": false,
+      "latency_s": 13.05
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-002",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor/site/cooler but different repairs: CUSTOM-001 is evaporator fan motor replacement, CUSTOM-002 is expansion valve (TXV) replacement on return visit. Different root cause, different parts, different labor.",
+      "category": "continuation_vs_duplicate",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.5,
+        0.75
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.6591,
+      "phase1_pass": true,
+      "ai_score": 0.52,
+      "final_recommendation": "NEEDS_CLARIFICATION",
+      "flagged": false,
+      "latency_s": 13.43
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-005",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor and site but completely different equipment: CUSTOM-001 is walk-in cooler #3 evaporator fan motor, CUSTOM-005 is walk-in freezer #1 condenser fan motor. Different systems, different failure modes, different parts.",
+      "category": "same_vendor_different_equipment",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.4,
+        0.7
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.5712,
+      "phase1_pass": true,
+      "ai_score": 0.38,
+      "final_recommendation": "DISMISS",
+      "flagged": false,
+      "latency_s": 13.45
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-003",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Different vendors (SUBTECH_HVAC vs PINNACLE_MECHANICAL), different sites (BRED-1 vs LAKE-2200), completely different equipment (walk-in cooler vs RTU). Should not even pass same_vendor/same_site filter.",
+      "category": "different_vendor_different_site",
+      "expected_phase1_pass": false,
+      "expected_phase2_score_range": [
+        0.0,
+        0.3
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.3719,
+      "phase1_pass": false,
+      "ai_score": null,
+      "final_recommendation": "FILTERED_PHASE1",
+      "latency_s": 0.02
+    },
+    {
+      "invoice_id_1": "CUSTOM-002",
+      "invoice_id_2": "CUSTOM-004",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Different vendors (SUBTECH_HVAC vs PINNACLE_MECHANICAL), different sites (BRED-1 vs LAKE-2200), different equipment (walk-in cooler vs RTU). Only surface similarity is both are HVAC repairs.",
+      "category": "different_vendor_different_site",
+      "expected_phase1_pass": false,
+      "expected_phase2_score_range": [
+        0.0,
+        0.4
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.3096,
+      "phase1_pass": false,
+      "ai_score": null,
+      "final_recommendation": "FILTERED_PHASE1",
+      "latency_s": 0.02
+    },
+    {
+      "invoice_id_1": "CUSTOM-003",
+      "invoice_id_2": "CUSTOM-007",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor, same site, same RTU #5 \u00e2\u20ac\u201d but completely different repairs. CUSTOM-003 is gas valve replacement, CUSTOM-007 is inducer motor replacement. Different root causes, different parts, different WOs. Tests whether the pipeline distinguishes between different repairs on the same equipment.",
+      "category": "same_equipment_different_repair",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.45,
+        0.7
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.5425,
+      "phase1_pass": true,
+      "ai_score": 0.38,
+      "final_recommendation": "DISMISS",
+      "flagged": false,
+      "latency_s": 11.19
+    },
+    {
+      "invoice_id_1": "CUSTOM-002",
+      "invoice_id_2": "CUSTOM-011",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor, same site, same walk-in cooler #3 \u00e2\u20ac\u201d but completely different repairs. CUSTOM-002 is TXV replacement, CUSTOM-011 is compressor replacement. The compressor failure is a downstream consequence (acid from TXV debris) but is a separate billable repair with different parts and scope.",
+      "category": "related_but_separate_repairs",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.4,
+        0.65
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.5576,
+      "phase1_pass": true,
+      "ai_score": 0.42,
+      "final_recommendation": "DISMISS",
+      "flagged": false,
+      "latency_s": 13.73
+    },
+    {
+      "invoice_id_1": "CUSTOM-005",
+      "invoice_id_2": "CUSTOM-001",
+      "label": "legitimate",
+      "confidence": "high",
+      "reason": "Same vendor, same site, both fan motor replacements \u00e2\u20ac\u201d but one is evaporator fan (cooler #3) and other is condenser fan (freezer #1). Different equipment, different motor type, different failure mode. High cosine similarity expected due to similar vocabulary.",
+      "category": "similar_repair_different_unit",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.45,
+        0.7
+      ],
+      "expected_recommendation": "DISMISS",
+      "cosine_score": 0.5712,
+      "phase1_pass": true,
+      "ai_score": 0.38,
+      "final_recommendation": "DISMISS",
+      "flagged": false,
+      "latency_s": 10.44
+    },
+    {
+      "invoice_id_1": "CUSTOM-001",
+      "invoice_id_2": "CUSTOM-012",
+      "label": "ambiguous",
+      "confidence": "medium",
+      "reason": "Same vendor, same site, same cooler #3, same exact repair (evaporator fan motor), same amount ($1875), same tech (Mike Torres). But 6 months apart with different WOs and CUSTOM-012 explicitly states different failure mode (capacitor-induced vs bearing failure). Legitimate repeat failure, but the financial pattern is suspicious and warrants human review.",
+      "category": "legitimate_repeat_same_repair",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.75,
+        0.95
+      ],
+      "expected_recommendation": "FLAG_FOR_REVIEW",
+      "cosine_score": 0.8507,
+      "phase1_pass": true,
+      "ai_score": 0.72,
+      "final_recommendation": "NEEDS_CLARIFICATION",
+      "flagged": false,
+      "latency_s": 15.37
+    },
+    {
+      "invoice_id_1": "CUSTOM-010",
+      "invoice_id_2": "CUSTOM-007",
+      "label": "ambiguous",
+      "confidence": "medium",
+      "reason": "Same vendor, same site, same RTU #5 \u00e2\u20ac\u201d but different repairs. CUSTOM-007 is inducer motor, CUSTOM-010 is gas valve (again). They share the same unit and similar diagnostic patterns (heating failure). The system might score them high due to similar context, but they are technically different repairs. Borderline case for Phase 2 reasoning.",
+      "category": "same_unit_different_component",
+      "expected_phase1_pass": true,
+      "expected_phase2_score_range": [
+        0.55,
+        0.8
+      ],
+      "expected_recommendation": "NEEDS_CLARIFICATION",
+      "cosine_score": 0.4913,
+      "phase1_pass": false,
+      "ai_score": null,
+      "final_recommendation": "FILTERED_PHASE1",
+      "latency_s": 0.02
+    }
+  ]
+}

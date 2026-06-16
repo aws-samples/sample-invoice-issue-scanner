@@ -1,0 +1,129 @@
+{
+  "eval": "threshold_sweep",
+  "sweep_thresholds": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8
+  ],
+  "optimal_threshold": 0.5,
+  "sweep_results": [
+    {
+      "threshold": 0.3,
+      "recall": 1.0,
+      "pairs_passing": 14,
+      "filter_ratio": 0.0,
+      "duplicates_passing": 5,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.35,
+      "recall": 1.0,
+      "pairs_passing": 13,
+      "filter_ratio": 0.0714,
+      "duplicates_passing": 5,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.4,
+      "recall": 1.0,
+      "pairs_passing": 12,
+      "filter_ratio": 0.1429,
+      "duplicates_passing": 5,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.45,
+      "recall": 1.0,
+      "pairs_passing": 12,
+      "filter_ratio": 0.1429,
+      "duplicates_passing": 5,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.5,
+      "recall": 1.0,
+      "pairs_passing": 11,
+      "filter_ratio": 0.2143,
+      "duplicates_passing": 5,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.55,
+      "recall": 0.6,
+      "pairs_passing": 8,
+      "filter_ratio": 0.4286,
+      "duplicates_passing": 3,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.6,
+      "recall": 0.6,
+      "pairs_passing": 5,
+      "filter_ratio": 0.6429,
+      "duplicates_passing": 3,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.65,
+      "recall": 0.4,
+      "pairs_passing": 4,
+      "filter_ratio": 0.7143,
+      "duplicates_passing": 2,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.7,
+      "recall": 0.4,
+      "pairs_passing": 3,
+      "filter_ratio": 0.7857,
+      "duplicates_passing": 2,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.75,
+      "recall": 0.2,
+      "pairs_passing": 2,
+      "filter_ratio": 0.8571,
+      "duplicates_passing": 1,
+      "duplicates_total": 5
+    },
+    {
+      "threshold": 0.8,
+      "recall": 0.2,
+      "pairs_passing": 2,
+      "filter_ratio": 0.8571,
+      "duplicates_passing": 1,
+      "duplicates_total": 5
+    }
+  ],
+  "score_distribution": {
+    "duplicate": [
+      0.5273318166135407,
+      0.6077517738638237,
+      0.5493988126158016,
+      0.7159254212290601,
+      0.8000030517578125
+    ],
+    "legitimate": [
+      0.6591416597366333,
+      0.5712437033653259,
+      0.37189623713493347,
+      0.3095967450377428,
+      0.542453408241272,
+      0.5576372341566352,
+      0.5712437033653259
+    ],
+    "ambiguous": [
+      0.850686958473145,
+      0.49133655428886414
+    ]
+  }
+}

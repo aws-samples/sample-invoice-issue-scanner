@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-06-15T17:24:40.765643",
+  "golden_set_size": 14,
+  "label_distribution": {
+    "duplicate": 5,
+    "legitimate": 7,
+    "ambiguous": 2
+  },
+  "metrics": {
+    "Phase 1 Recall": {
+      "value": "100.0%",
+      "target": "100%",
+      "status": "PASS"
+    },
+    "Phase 1 Filter Ratio": {
+      "value": "21.4%",
+      "target": "70-90%",
+      "status": "CHECK"
+    },
+    "Phase 2 Recall": {
+      "value": "80.0%",
+      "target": ">95%",
+      "status": "FAIL"
+    },
+    "Phase 2 Precision": {
+      "value": "100.0%",
+      "target": ">85%",
+      "status": "PASS"
+    },
+    "Score Calibration": {
+      "value": "58.3%",
+      "target": ">80%",
+      "status": "CHECK"
+    },
+    "Recommendation Accuracy": {
+      "value": "66.7%",
+      "target": ">80%",
+      "status": "CHECK"
+    },
+    "E2E Recall": {
+      "value": "80.0%",
+      "target": ">95%",
+      "status": "FAIL"
+    },
+    "E2E Precision": {
+      "value": "100.0%",
+      "target": ">85%",
+      "status": "PASS"
+    },
+    "Avg Latency": {
+      "value": "9.8s",
+      "target": "<60s",
+      "status": "PASS"
+    },
+    "Cost Savings (Phase 1 filter)": {
+      "value": "21.4%",
+      "target": ">50%",
+      "status": "CHECK"
+    },
+    "Optimal Phase 1 Threshold": {
+      "value": "0.50",
+      "target": "-",
+      "status": "INFO"
+    }
+  },
+  "failures": 2,
+  "checks": 4
+}

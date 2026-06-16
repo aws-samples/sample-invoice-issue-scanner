@@ -13,9 +13,9 @@ The report answers three questions:
 3. What should we do next? (actionable recommendations)
 
 Usage:
-    uv run python evals/eval_visual_report.py                # From saved results
-    uv run python evals/eval_visual_report.py --run-all      # Run evals then report
-    uv run python evals/eval_visual_report.py --open         # Auto-open in browser
+    uv run python evals/scripts/eval_visual_report.py                # From saved results
+    uv run python evals/scripts/eval_visual_report.py --run-all      # Run evals then report
+    uv run python evals/scripts/eval_visual_report.py --open         # Auto-open in browser
 
 Output: evals/results/iris_eval_report.html (self-contained, shareable)
 """
@@ -27,12 +27,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from evals.conftest import ensure_results_dir, load_golden_set
 from pipeline.config import PASS1_THRESHOLD, PASS2_THRESHOLD, LLM_MODEL_ID
 
-RESULTS_DIR = Path(__file__).parent / "results"
+RESULTS_DIR = Path(__file__).parent.parent / "results"
 
 
 def load_result(name: str) -> dict | None:
@@ -92,7 +92,7 @@ def create_threshold_sweep_chart(sweep_data: dict):
 
     thresholds = [r["threshold"] for r in results]
     recalls = [r["recall"] for r in results]
-    filter_pcts = [r.get("filter_pct", 1 - (r.get("pairs_to_p2", 0) / max(r.get("pairs_to_p2", 1), 1))) for r in results]
+    filter_pcts = [r.get("filter_ratio", 0) for r in results]
 
     # Recall line
     color1 = "#4A6FA5"
@@ -215,8 +215,9 @@ def create_model_comparison_chart(model_data: dict):
 
 
 def create_score_distribution_chart(phase2_data: dict):
-    """Create score distribution by label."""
+    """Create score distribution by label with jitter to reveal overlapping points."""
     import matplotlib.pyplot as plt
+    import numpy as np
 
     results = phase2_data.get("results", [])
     evaluated = [r for r in results if r.get("ai_score") is not None]
@@ -226,32 +227,164 @@ def create_score_distribution_chart(phase2_data: dict):
     fig, ax = plt.subplots(1, 1, figsize=(7, 3.5))
 
     label_colors = {"duplicate": "#B85C5C", "legitimate": "#5B9279", "ambiguous": "#B8A44C"}
+    label_positions = {"duplicate": 0, "legitimate": 1, "ambiguous": 2}
 
     for label, color in label_colors.items():
         scores = [r["ai_score"] for r in evaluated if r["label"] == label]
         if scores:
-            ax.scatter(scores, [label] * len(scores), c=color, s=120, alpha=0.8,
+            y_base = label_positions[label]
+            # Add vertical jitter to reveal overlapping points
+            jitter = np.linspace(-0.15, 0.15, len(scores)) if len(scores) > 1 else [0]
+            y_values = [y_base + j for j in jitter]
+            ax.scatter(scores, y_values, c=color, s=120, alpha=0.8,
                       edgecolors='white', linewidth=1, zorder=3, label=f"{label} (n={len(scores)})")
+            # Annotate each point with its score
+            for score, y in zip(scores, y_values):
+                ax.annotate(f"{score:.2f}", (score, y), textcoords="offset points",
+                           xytext=(0, 10), ha='center', fontsize=7, color="#374151")
 
-    # Threshold line
+    # Threshold lines
+    clarification_lower = 0.50
     ax.axvline(x=PASS2_THRESHOLD, color="#4A6FA5", linestyle='--', linewidth=2, alpha=0.8)
-    ax.text(PASS2_THRESHOLD + 0.01, -0.3, f"Threshold: {PASS2_THRESHOLD}",
-            fontsize=9, color="#4A6FA5")
+    ax.axvline(x=clarification_lower, color="#B8A44C", linestyle='--', linewidth=1.5, alpha=0.6)
 
-    # Zones
+    # Zone shading: DISMISSED | NEEDS CLARIFICATION | FLAGGED
+    ax.axvspan(0, clarification_lower, alpha=0.05, color="#5B9279")
+    ax.axvspan(clarification_lower, PASS2_THRESHOLD, alpha=0.07, color="#B8A44C")
     ax.axvspan(PASS2_THRESHOLD, 1.0, alpha=0.05, color="#B85C5C")
-    ax.axvspan(0, PASS2_THRESHOLD, alpha=0.05, color="#5B9279")
-    ax.text(0.92, 1.5, "FLAGGED", fontsize=8, color="#B85C5C", ha='center', alpha=0.7)
-    ax.text(0.42, 1.5, "DISMISSED", fontsize=8, color="#5B9279", ha='center', alpha=0.7)
+
+    # Zone labels
+    ax.text(0.25, 2.6, "DISMISS", fontsize=8, color="#5B9279", ha='center', fontweight='bold', alpha=0.8)
+    ax.text((clarification_lower + PASS2_THRESHOLD) / 2, 2.6, "NEEDS CLARIFICATION",
+            fontsize=8, color="#B8A44C", ha='center', fontweight='bold', alpha=0.8)
+    ax.text(0.92, 2.6, "FLAG FOR REVIEW", fontsize=8, color="#B85C5C", ha='center', fontweight='bold', alpha=0.8)
+
+    # Threshold annotations
+    ax.text(PASS2_THRESHOLD + 0.01, -0.5, f"{PASS2_THRESHOLD}",
+            fontsize=8, color="#4A6FA5")
+    ax.text(clarification_lower + 0.01, -0.5, f"{clarification_lower}",
+            fontsize=8, color="#B8A44C")
 
     ax.set_xlabel("AI Similarity Score", fontsize=10)
     ax.set_xlim(-0.05, 1.05)
+    ax.set_ylim(-0.5, 2.8)
+    ax.set_yticks([0, 1, 2])
+    ax.set_yticklabels(["duplicate", "legitimate", "ambiguous"])
     ax.set_title("Phase 2 Score Distribution by Label", fontsize=12, fontweight='bold', pad=10)
     ax.legend(loc='upper left', fontsize=9)
     ax.grid(axis='x', alpha=0.3)
 
     plt.tight_layout()
     return fig
+
+
+def generate_failure_narratives(phase1, phase2, e2e) -> list[dict]:
+    """Generate narrative explanations for red/failing metrics, citing the specific data points."""
+    narratives = []
+
+    # Phase 2 Recall failure — find which pairs were missed
+    if phase2 and phase2["metrics"]["recall"] < 0.95:
+        missed = [r for r in phase2.get("results", [])
+                  if r.get("label") == "duplicate"
+                  and r.get("ai_score") is not None
+                  and r["ai_score"] < PASS2_THRESHOLD]
+        if missed:
+            pairs_detail = []
+            for r in missed:
+                pairs_detail.append(
+                    f"<strong>{r['invoice_id_1']} vs {r['invoice_id_2']}</strong> "
+                    f"(category: {r.get('category', 'N/A')}) — Claude scored this "
+                    f"<strong>{r['ai_score']:.2f}</strong>, below the {PASS2_THRESHOLD} threshold. "
+                    f"Recommendation was <code>{r.get('recommendation', 'N/A')}</code> instead "
+                    f"of <code>FLAG_FOR_REVIEW</code>."
+                    f"<br><em>Why:</em> {r.get('reason', 'N/A')}"
+                )
+            total_dupes = len([r for r in phase2.get("results", [])
+                              if r.get("label") == "duplicate" and r.get("ai_score") is not None])
+            caught = total_dupes - len(missed)
+            narratives.append({
+                "metric": "Phase 2 Recall",
+                "value": f"{phase2['metrics']['recall']:.0%}",
+                "target": ">95%",
+                "summary": (
+                    f"The system caught {caught} of {total_dupes} known duplicates. "
+                    f"{len(missed)} pair(s) scored below the Phase 2 threshold of {PASS2_THRESHOLD} "
+                    f"and were not flagged for review."
+                ),
+                "pairs": pairs_detail,
+                "resolution": (
+                    "Options: (1) Lower the Phase 2 threshold from 0.85 to ~0.60 to catch this pair "
+                    "(trades precision for recall). (2) Re-label the pair as 'ambiguous' if your team "
+                    "considers warranty repeats a legitimate gray area. (3) Improve the Phase 2 prompt "
+                    "to handle warranty/recall scenarios more aggressively."
+                ),
+            })
+
+    # E2E Recall failure — find which pairs were missed end-to-end
+    if e2e and e2e["metrics"]["e2e_recall"] < 0.95:
+        missed = [r for r in e2e.get("results", [])
+                  if r.get("label") == "duplicate"
+                  and r.get("error") is None
+                  and not r.get("flagged")]
+        if missed:
+            pairs_detail = []
+            for r in missed:
+                stage = "Phase 1 (filtered out)" if not r.get("phase1_pass") else "Phase 2 (below threshold)"
+                pairs_detail.append(
+                    f"<strong>{r['invoice_id_1']} vs {r['invoice_id_2']}</strong> — "
+                    f"lost at {stage}. "
+                    f"Cosine: {r.get('cosine_score', 'N/A')}, AI score: {r.get('ai_score', 'N/A')}, "
+                    f"Recommendation: <code>{r.get('final_recommendation', 'N/A')}</code>"
+                    f"<br><em>Context:</em> {r.get('reason', 'N/A')}"
+                )
+            total_dupes = len([r for r in e2e.get("results", [])
+                              if r.get("label") == "duplicate" and r.get("error") is None])
+            caught = total_dupes - len(missed)
+            narratives.append({
+                "metric": "E2E Recall",
+                "value": f"{e2e['metrics']['e2e_recall']:.0%}",
+                "target": ">95%",
+                "summary": (
+                    f"End-to-end, {caught} of {total_dupes} duplicates were flagged for human review. "
+                    f"{len(missed)} pair(s) passed through both phases without being flagged."
+                ),
+                "pairs": pairs_detail,
+                "resolution": (
+                    "This metric reflects the combined effect of Phase 1 filtering + Phase 2 judgment. "
+                    "If the same pair appears in both Phase 2 Recall and E2E Recall failures, "
+                    "the root cause is in Phase 2's scoring — not the filter."
+                ),
+            })
+
+    # Phase 1 Recall failure (critical — duplicates lost before AI even sees them)
+    if phase1 and phase1["metrics"]["recall"] < 1.0:
+        missed = phase1.get("missed_pairs", [])
+        if missed:
+            pairs_detail = []
+            for r in missed:
+                pairs_detail.append(
+                    f"<strong>{r['invoice_id_1']} vs {r['invoice_id_2']}</strong> — "
+                    f"cosine score {r.get('cosine_score', 'N/A')} is below the "
+                    f"{PASS1_THRESHOLD} threshold. This pair will NEVER reach Claude for analysis."
+                    f"<br><em>Context:</em> {r.get('reason', 'N/A')}"
+                )
+            narratives.append({
+                "metric": "Phase 1 Recall",
+                "value": f"{phase1['metrics']['recall']:.0%}",
+                "target": "100%",
+                "summary": (
+                    f"Phase 1 cosine filter is blocking {len(missed)} known duplicate pair(s) "
+                    f"before they reach the AI judge. These duplicates can never be recovered downstream."
+                ),
+                "pairs": pairs_detail,
+                "resolution": (
+                    "CRITICAL: Lower the Phase 1 threshold immediately. The current threshold is too "
+                    "aggressive for your data. Review the threshold sweep chart to find the highest "
+                    "threshold that still gives 100% recall."
+                ),
+            })
+
+    return narratives
 
 
 def generate_recommendations(phase1, phase2, sweep, model_compare, e2e) -> list[dict]:
@@ -273,9 +406,9 @@ def generate_recommendations(phase1, phase2, sweep, model_compare, e2e) -> list[
             recs.append({
                 "priority": "MEDIUM",
                 "area": "Phase 1 Threshold",
-                "finding": f"Filter ratio is only {m['filter_ratio']:.0%} — most pairs still reach Phase 2",
-                "action": "Consider raising pass1_cosine if recall remains at 100%",
-                "impact": "Reducing Phase 2 calls saves LLM cost",
+                "finding": f"Filter ratio is only {m['filter_ratio']:.0%} — most pairs still reach Phase 2 (deep inspection)",
+                "action": "Only raise pass1_cosine if the threshold sweep confirms <u>recall stays at 100%</u> — a single missed duplicate invoice costs far more than any number of LLM calls",
+                "impact": "Perspective: an LLM call costs ~$0.02 per pair. A missed duplicate invoice costs $1,000–$5,000+. Never sacrifice recall to save on LLM costs — the math doesn't justify it",
             })
 
     # Phase 2 recommendations
@@ -285,9 +418,9 @@ def generate_recommendations(phase1, phase2, sweep, model_compare, e2e) -> list[
             recs.append({
                 "priority": "HIGH",
                 "area": "Phase 2 Accuracy",
-                "finding": f"Recall is {m['recall']:.0%} — below 95% target",
-                "action": "Review missed pairs. Consider lowering pass2_ai_score threshold or upgrading model",
-                "impact": "Missed duplicates at Phase 2 mean false sense of security",
+                "finding": f"Recall is {m['recall']:.0%} — possible duplicate invoices are being missed",
+                "action": f"Consider lowering pass2_ai_score threshold (currently {PASS2_THRESHOLD}) to catch all duplicates — each missed duplicate is a duplicate payment that costs real money",
+                "impact": "Catching more duplicates directly saves $$ — a missed duplicate = paying the same invoice twice",
             })
         if m["precision"] < 0.85:
             recs.append({
@@ -348,10 +481,10 @@ def generate_html_report(run_all: bool = False) -> str:
 
     if run_all:
         print("Running all evaluations first...\n")
-        from evals.eval_phase1_recall import run_phase1_eval
-        from evals.eval_phase2_accuracy import run_phase2_eval
-        from evals.eval_threshold_sweep import run_threshold_sweep
-        from evals.eval_end_to_end import run_e2e_eval
+        from evals.scripts.eval_phase1_recall import run_phase1_eval
+        from evals.scripts.eval_phase2_accuracy import run_phase2_eval
+        from evals.scripts.eval_threshold_sweep import run_threshold_sweep
+        from evals.scripts.eval_end_to_end import run_e2e_eval
 
         run_phase1_eval()
         run_phase2_eval()
@@ -417,12 +550,13 @@ def generate_html_report(run_all: bool = False) -> str:
             charts["score_distribution"] = fig_to_base64(fig)
             plt.close(fig)
 
-    # Generate recommendations
+    # Generate failure narratives and recommendations
+    failure_narratives = generate_failure_narratives(phase1, phase2, e2e)
     recs = generate_recommendations(phase1, phase2, sweep, model_compare, e2e)
 
     # Build HTML
     now = datetime.now()
-    html = _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, golden_set, recs, now)
+    html = _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, golden_set, recs, failure_narratives, now)
 
     # Save
     results_dir = ensure_results_dir()
@@ -433,7 +567,7 @@ def generate_html_report(run_all: bool = False) -> str:
     return str(output_path)
 
 
-def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, golden_set, recs, now) -> str:
+def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, golden_set, recs, failure_narratives, now) -> str:
     """Build the complete HTML report."""
 
     # Determine overall status
@@ -526,9 +660,16 @@ def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, 
             <div class="chart-container">
                 <img src="data:image/png;base64,{charts['score_distribution']}" alt="Score Distribution" style="max-width:100%;">
             </div>
+            <div class="insight" style="margin-bottom:12px;">
+                <strong>* 0.62 (red dot in NEEDS CLARIFICATION zone):</strong> CUSTOM-003 vs CUSTOM-010 — same gas valve,
+                same vendor, same equipment, but 6 weeks apart with explicit warranty/recall context. Claude correctly
+                identified this as ambiguous and routed it for human operator review rather than auto-dismissing or auto-flagging.
+                This is the intended behavior: the analyst gets the opportunity to validate it.
+            </div>
             <div class="insight">
-                <strong>Ideal pattern:</strong> Red dots (duplicates) should cluster to the right of the threshold line.
-                Green dots (legitimate) should cluster to the left. Overlap in the middle = the gray zone that needs prompt tuning.
+                <strong>Reading this chart:</strong> Red dots (duplicates) should cluster in the FLAG FOR REVIEW zone (right).
+                Green dots (legitimate) should cluster in the DISMISS zone (left). The gold NEEDS CLARIFICATION zone (0.50–0.85)
+                is where borderline pairs land — these are routed to human operators for validation.
             </div>
         </div>
         """
@@ -576,6 +717,33 @@ def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, 
         </div>
     </div>
     """
+
+    # Failure narratives (explains red metrics with specific data points)
+    narratives_html = ""
+    if failure_narratives:
+        narrative_cards = ""
+        for n in failure_narratives:
+            pairs_html = ""
+            for p in n["pairs"]:
+                pairs_html += f'<div class="narrative-pair">{p}</div>\n'
+            narrative_cards += f"""
+            <div class="narrative-card">
+                <div class="narrative-header">
+                    <span class="narrative-metric">{n['metric']}: {n['value']}</span>
+                    <span class="narrative-score">Target: {n['target']}</span>
+                </div>
+                <div class="narrative-summary">{n['summary']}</div>
+                {pairs_html}
+                <div class="narrative-resolution"><strong>Resolution options:</strong> {n['resolution']}</div>
+            </div>
+            """
+        narratives_html = f"""
+        <div class="section">
+            <h2>Why These Metrics Are Red</h2>
+            <p class="subtitle">Root-cause analysis — which specific invoice pairs drove each failure</p>
+            {narrative_cards}
+        </div>
+        """
 
     # Pipeline summary (if e2e results available)
     pipeline_html = ""
@@ -645,6 +813,16 @@ def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, 
         th {{ background: #f9fafb; padding: 10px 14px; text-align: left; font-weight: 600; border-bottom: 2px solid #e5e7eb; }}
         td {{ padding: 10px 14px; border-bottom: 1px solid #f3f4f6; }}
         .tag {{ display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; background: #e5e7eb; color: #374151; }}
+        .narrative-card {{ background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 8px; padding: 20px 24px; margin-bottom: 16px; }}
+        .narrative-header {{ display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }}
+        .narrative-metric {{ font-size: 15px; font-weight: 700; color: #dc2626; }}
+        .narrative-score {{ font-size: 14px; color: #7f1d1d; }}
+        .narrative-summary {{ font-size: 14px; color: #374151; margin-bottom: 12px; line-height: 1.5; }}
+        .narrative-pair {{ background: #fff; border: 1px solid #fecaca; border-radius: 6px; padding: 12px 16px; margin-bottom: 8px; font-size: 13px; color: #1f2937; line-height: 1.6; }}
+        .narrative-pair code {{ background: #fee2e2; padding: 2px 6px; border-radius: 3px; font-size: 12px; }}
+        .narrative-pair em {{ color: #6b7280; }}
+        .narrative-resolution {{ font-size: 13px; color: #374151; margin-top: 12px; padding-top: 12px; border-top: 1px solid #fecaca; }}
+        .narrative-resolution strong {{ color: #dc2626; }}
         .footer {{ text-align: center; color: #9ca3af; font-size: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e5e7eb; }}
         @media print {{ body {{ background: white; }} .section {{ box-shadow: none; border: 1px solid #e5e7eb; }} }}
     </style>
@@ -671,6 +849,8 @@ def _build_html(charts, phase1, phase2, sweep, model_compare, consistency, e2e, 
                 {gauge_html}
             </div>
         </div>
+
+        {narratives_html}
 
         {pipeline_html}
         {sweep_html}

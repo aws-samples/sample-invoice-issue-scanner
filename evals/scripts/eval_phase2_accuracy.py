@@ -21,10 +21,11 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from evals.conftest import (
     ensure_results_dir,
+    generate_explanation,
     get_db_connection,
     get_invoice,
     compute_cosine_similarity,
@@ -34,13 +35,14 @@ from pipeline.config import PASS2_THRESHOLD
 from pipeline.engine_c.pass2_analysis import analyze_pair_with_retry
 
 
-def run_phase2_eval(use_cached: bool = False):
+def run_phase2_eval(use_cached: bool = False, parallel: bool = False):
     """
     Evaluate Phase 2 accuracy against the golden set.
 
     Args:
         use_cached: If True, use cached results from similarity_results table
                     instead of making live Bedrock calls.
+        parallel: If True, run Bedrock calls concurrently (faster for large golden sets).
     """
     pairs = load_golden_set()
     # Only evaluate pairs expected to pass Phase 1 (Phase 2 never sees the rest)
@@ -51,24 +53,24 @@ def run_phase2_eval(use_cached: bool = False):
         sys.exit(1)
 
     conn = get_db_connection()
+    mode = "cached" if use_cached else ("parallel" if parallel else "sequential")
     print(f"[Phase 2 Eval] Connected to Aurora.")
     print(f"[Phase 2 Eval] Threshold: {PASS2_THRESHOLD}")
     print(f"[Phase 2 Eval] Pairs to evaluate: {len(pairs)}")
-    print(f"[Phase 2 Eval] Mode: {'cached' if use_cached else 'live (Bedrock calls)'}\n")
+    print(f"[Phase 2 Eval] Mode: {mode}\n")
 
-    results = []
-
+    # Pre-fetch all invoices and cosine scores (DB is fast, do it serially)
+    pair_data = []
     for i, pair in enumerate(pairs, 1):
         id1 = pair["invoice_id_1"]
         id2 = pair["invoice_id_2"]
-        label = pair["label"]
 
         inv1 = get_invoice(conn, id1)
         inv2 = get_invoice(conn, id2)
 
         if not inv1 or not inv2:
             print(f"  [{i}/{len(pairs)}] SKIP {id1} vs {id2} — invoice not in DB")
-            results.append({**pair, "ai_score": None, "recommendation": None, "error": "missing_invoice"})
+            pair_data.append((pair, None, None, None, "missing_invoice"))
             continue
 
         cosine = compute_cosine_similarity(conn, id1, id2)
@@ -77,33 +79,58 @@ def run_phase2_eval(use_cached: bool = False):
             analysis = _get_cached_result(conn, id1, id2)
             if not analysis:
                 print(f"  [{i}/{len(pairs)}] SKIP {id1} vs {id2} — no cached result")
-                results.append({**pair, "ai_score": None, "recommendation": None, "error": "no_cache"})
+                pair_data.append((pair, None, None, None, "no_cache"))
                 continue
+            pair_data.append((pair, inv1, inv2, cosine, analysis))
         else:
-            print(f"  [{i}/{len(pairs)}] Analyzing {id1} vs {id2} (cosine={cosine:.3f})...", end=" ", flush=True)
-            analysis = analyze_pair_with_retry(inv1, inv2, cosine or 0.0)
-            print(f"score={analysis.get('similarityScore', 'ERR')}")
-
-        ai_score = analysis.get("similarityScore", 0)
-        recommendation = analysis.get("recommendation", "UNKNOWN")
-        expected_range = pair.get("expected_phase2_score_range", [0, 1])
-
-        score_in_range = expected_range[0] <= ai_score <= expected_range[1]
-        rec_matches = recommendation == pair.get("expected_recommendation", "")
-
-        results.append({
-            **pair,
-            "ai_score": round(ai_score, 4),
-            "recommendation": recommendation,
-            "cosine_score": round(cosine, 4) if cosine else None,
-            "score_in_expected_range": score_in_range,
-            "recommendation_matches": rec_matches,
-            "overview": analysis.get("overview", ""),
-            "similarities_count": len(analysis.get("similarities", [])),
-            "differences_count": len(analysis.get("differences", [])),
-        })
+            pair_data.append((pair, inv1, inv2, cosine, None))
 
     conn.close()
+
+    # Run Bedrock calls (sequential or parallel)
+    results = []
+
+    if use_cached:
+        for pair, inv1, inv2, cosine, analysis_or_err in pair_data:
+            if isinstance(analysis_or_err, str):
+                results.append({**pair, "ai_score": None, "recommendation": None, "error": analysis_or_err})
+                continue
+            results.append(_process_analysis(pair, cosine, analysis_or_err))
+    elif parallel:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        live_pairs = [(i, p, inv1, inv2, cos) for i, (p, inv1, inv2, cos, err) in enumerate(pair_data) if err is None]
+        skipped = [(i, p, err) for i, (p, _, _, _, err) in enumerate(pair_data) if isinstance(err, str)]
+
+        for _, pair, err in skipped:
+            results.append({**pair, "ai_score": None, "recommendation": None, "error": err})
+
+        print(f"  Running {len(live_pairs)} Bedrock calls in parallel...")
+
+        def _analyze(item):
+            idx, pair, inv1, inv2, cosine = item
+            analysis = analyze_pair_with_retry(inv1, inv2, cosine or 0.0)
+            return idx, pair, cosine, analysis
+
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            futures = {executor.submit(_analyze, item): item for item in live_pairs}
+            for future in as_completed(futures):
+                idx, pair, cosine, analysis = future.result()
+                id1 = pair["invoice_id_1"]
+                id2 = pair["invoice_id_2"]
+                print(f"  Done: {id1} vs {id2} -> score={analysis.get('similarityScore', 'ERR')}")
+                results.append(_process_analysis(pair, cosine, analysis))
+    else:
+        for i, (pair, inv1, inv2, cosine, _) in enumerate(pair_data, 1):
+            if inv1 is None:
+                results.append({**pair, "ai_score": None, "recommendation": None, "error": "missing_invoice"})
+                continue
+            id1 = pair["invoice_id_1"]
+            id2 = pair["invoice_id_2"]
+            print(f"  [{i}/{len(pair_data)}] Analyzing {id1} vs {id2} (cosine={cosine:.3f})...", end=" ", flush=True)
+            analysis = analyze_pair_with_retry(inv1, inv2, cosine or 0.0)
+            print(f"score={analysis.get('similarityScore', 'ERR')}")
+            results.append(_process_analysis(pair, cosine, analysis))
 
     # --- Compute metrics ---
     evaluated = [r for r in results if r.get("ai_score") is not None]
@@ -191,6 +218,28 @@ def run_phase2_eval(use_cached: bool = False):
     return output
 
 
+def _process_analysis(pair: dict, cosine: float | None, analysis: dict) -> dict:
+    """Convert a raw analysis result into a scored result dict."""
+    ai_score = analysis.get("similarityScore", 0)
+    recommendation = analysis.get("recommendation", "UNKNOWN")
+    expected_range = pair.get("expected_phase2_score_range", [0, 1])
+
+    score_in_range = expected_range[0] <= ai_score <= expected_range[1]
+    rec_matches = recommendation == pair.get("expected_recommendation", "")
+
+    return {
+        **pair,
+        "ai_score": round(ai_score, 4),
+        "recommendation": recommendation,
+        "cosine_score": round(cosine, 4) if cosine else None,
+        "score_in_expected_range": score_in_range,
+        "recommendation_matches": rec_matches,
+        "overview": analysis.get("overview", ""),
+        "similarities_count": len(analysis.get("similarities", [])),
+        "differences_count": len(analysis.get("differences", [])),
+    }
+
+
 def _get_cached_result(conn, id1: str, id2: str) -> dict | None:
     """Fetch cached Phase 2 result from similarity_results table."""
     query = """
@@ -220,6 +269,15 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Phase 2 Accuracy Evaluation")
     parser.add_argument("--cached", action="store_true", help="Use cached results (no Bedrock calls)")
+    parser.add_argument("--parallel", action="store_true", help="Run Bedrock calls concurrently (5 threads)")
+    parser.add_argument("--explain", action="store_true", help="Generate plain-English narrative of results using Claude")
     args = parser.parse_args()
 
-    run_phase2_eval(use_cached=args.cached)
+    output = run_phase2_eval(use_cached=args.cached, parallel=args.parallel)
+
+    if args.explain and output:
+        print("\n" + "=" * 70)
+        print("EXPLANATION (generated by Claude)")
+        print("=" * 70 + "\n")
+        explanation = generate_explanation(output, "phase2_accuracy")
+        print(explanation)

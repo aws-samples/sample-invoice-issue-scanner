@@ -1,0 +1,519 @@
+{
+  "_metadata": {
+    "description": "Invoices used by the evaluation golden set (labeled_pairs.json). Load these into the DB before running evals.",
+    "usage": "uv run python evals/golden_set/load_eval_invoices.py",
+    "version": "2.0.0",
+    "last_updated": "2026-06-15"
+  },
+  "invoices": [
+    {
+      "invoice_id": "CUSTOM-001",
+      "invoice_num": "SUB-78432",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-08-12",
+      "service_date": "2025-08-10",
+      "amount": 1875.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-44521"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Evaporator Fan Motor (1/2 HP), Capacitor, Blade Assembly\nLABOR: Mike Torres, 2.5 hr, Labor-Repair\n\nISSUE: Walk-in cooler #3 not maintaining temperature, compressor cycling excessively.\n\nCAUSE: Evaporator fan motor seized — bearing failure. Coil icing up due to insufficient airflow.\nCORRECTION: Replaced evaporator fan motor, run capacitor, and fan blade. Verified airflow and temp drop across coil. Cooler holding 36°F steady.",
+      "description_cleaned": "ISSUE: Walk-in cooler #3 not maintaining temperature, compressor cycling excessively. CAUSE: Evaporator fan motor seized — bearing failure. Coil icing up due to insufficient airflow. CORRECTION: Replaced evaporator fan motor, run capacitor, and fan blade. Verified airflow and temp drop across coil. Cooler holding 36°F steady.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.5,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Evaporator Fan Motor 1/2 HP", "unit_price": 285.00},
+        {"item": "Run Capacitor 25/5 MFD", "unit_price": 42.00},
+        {"item": "Fan Blade Assembly 18in", "unit_price": 110.50}
+      ],
+      "extraction_confidence": 0.94,
+      "line_items": [
+        {"line": 1, "date": "2025-08-10", "activity": "Parts", "description": "Evaporator Fan Motor 1/2 HP", "quantity": 1, "rate": 285.00, "amount": 285.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-08-10", "activity": "Parts", "description": "Run Capacitor 25/5 MFD", "quantity": 1, "rate": 42.00, "amount": 42.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-08-10", "activity": "Parts", "description": "Fan Blade Assembly 18in", "quantity": 1, "rate": 110.50, "amount": 110.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-08-10", "activity": "Labor-Repair", "description": "Mike Torres, 2.5 hr, Labor-Repair", "quantity": 2.5, "rate": 175.00, "amount": 437.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-08-10", "activity": "Trip Charge", "description": "Service call trip charge", "quantity": 1, "rate": 1000.00, "amount": 1000.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-002",
+      "invoice_num": "SUB-78619",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-08-19",
+      "service_date": "2025-08-17",
+      "amount": 2190.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-44588"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: TXV Valve (R-404A, 3-ton), Filter Drier, Refrigerant R-404A (5 lbs)\nLABOR: Mike Torres, 3.0 hr, Labor-Repair\n\nISSUE: Walk-in cooler #3 — return visit. Unit cooling but not reaching setpoint. High superheat reading at evaporator outlet.\n\nCAUSE: Thermostatic expansion valve (TXV) stuck partially closed, starving evaporator. Likely debris from prior motor failure damaged TXV sensing bulb.\nCORRECTION: Replaced TXV, installed new liquid line filter drier, evacuated and recharged system with 5 lbs R-404A. Superheat now 8°F, subcooling 12°F. Cooler reaching 34°F setpoint.",
+      "description_cleaned": "ISSUE: Walk-in cooler #3 — return visit. Unit cooling but not reaching setpoint. High superheat reading at evaporator outlet. CAUSE: Thermostatic expansion valve (TXV) stuck partially closed, starving evaporator. Likely debris from prior motor failure damaged TXV sensing bulb. CORRECTION: Replaced TXV, installed new liquid line filter drier, evacuated and recharged system with 5 lbs R-404A. Superheat now 8°F, subcooling 12°F. Cooler reaching 34°F setpoint.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 3.0,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "TXV Valve R-404A 3-ton", "unit_price": 345.00},
+        {"item": "Liquid Line Filter Drier", "unit_price": 85.00},
+        {"item": "Refrigerant R-404A", "unit_price": 235.00}
+      ],
+      "extraction_confidence": 0.93,
+      "line_items": [
+        {"line": 1, "date": "2025-08-17", "activity": "Parts", "description": "TXV Valve R-404A 3-ton", "quantity": 1, "rate": 345.00, "amount": 345.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-08-17", "activity": "Parts", "description": "Liquid Line Filter Drier", "quantity": 1, "rate": 85.00, "amount": 85.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-08-17", "activity": "Parts", "description": "Refrigerant R-404A (5 lbs)", "quantity": 5, "rate": 47.00, "amount": 235.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-08-17", "activity": "Labor-Repair", "description": "Mike Torres, 3.0 hr, Labor-Repair", "quantity": 3, "rate": 175.00, "amount": 525.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-08-17", "activity": "Trip Charge", "description": "Service call trip charge", "quantity": 1, "rate": 1000.00, "amount": 1000.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-003",
+      "invoice_num": "PIN-20251014-A",
+      "vendor_raw": "Pinnacle Mechanical Inc.",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "2200 Lakeshore Dr, Chicago IL 60614",
+      "invoice_date": "2025-10-14",
+      "service_date": "2025-10-12",
+      "amount": 2340.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-86341"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Gas Valve (Honeywell VR8205A), Flame Sensor, Ignitor Assembly\nLABOR: James Chen, 2.0 hr, Labor-Repair\n\nISSUE: RTU #5 — no heat call. Unit running in cooling mode only, gas valve not opening on heat demand.\n\nCAUSE: Gas valve solenoid failed closed. Flame sensor also corroded (secondary issue). Ignitor cracked — would have failed on next cycle.\nCORRECTION: Replaced gas valve, flame sensor, and hot surface ignitor. Verified gas pressure at manifold (3.5\" WC). Heat cycle confirmed — 42°F rise across heat exchanger. All safeties tested OK.",
+      "description_cleaned": "ISSUE: RTU #5 — no heat call. Unit running in cooling mode only, gas valve not opening on heat demand. CAUSE: Gas valve solenoid failed closed. Flame sensor also corroded. Ignitor cracked — would have failed on next cycle. CORRECTION: Replaced gas valve, flame sensor, and hot surface ignitor. Verified gas pressure at manifold (3.5\" WC). Heat cycle confirmed — 42°F rise across heat exchanger. All safeties tested OK.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.0,
+        "total_tech_hours": 0,
+        "labor_rate": 185.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Gas Valve Honeywell VR8205A", "unit_price": 425.00},
+        {"item": "Flame Sensor Universal", "unit_price": 45.00},
+        {"item": "Hot Surface Ignitor Assembly", "unit_price": 120.00}
+      ],
+      "extraction_confidence": 0.96,
+      "line_items": [
+        {"line": 1, "date": "2025-10-12", "activity": "Parts", "description": "Gas Valve Honeywell VR8205A", "quantity": 1, "rate": 425.00, "amount": 425.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-10-12", "activity": "Parts", "description": "Flame Sensor Universal", "quantity": 1, "rate": 45.00, "amount": 45.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-10-12", "activity": "Parts", "description": "Hot Surface Ignitor Assembly", "quantity": 1, "rate": 120.00, "amount": 120.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-10-12", "activity": "Labor-Repair", "description": "James Chen, 2.0 hr, Labor-Repair", "quantity": 2, "rate": 185.00, "amount": 370.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-10-12", "activity": "Trip Charge", "description": "Emergency service call", "quantity": 1, "rate": 250.00, "amount": 250.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 6, "date": "2025-10-12", "activity": "Diagnostic", "description": "System diagnostic and combustion analysis", "quantity": 1, "rate": 1130.00, "amount": 1130.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-004",
+      "invoice_num": "PIN-20251016-B",
+      "vendor_raw": "Pinnacle Mechanical Inc.",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "2200 Lakeshore Dr, Chicago IL 60614",
+      "invoice_date": "2025-10-16",
+      "service_date": "2025-10-12",
+      "amount": 2340.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-86341"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Honeywell Gas Control Valve, Ignition Module, Flame Rod\nLABOR: J. Chen, 2 hrs\n\nSERVICE PERFORMED: Roof-top unit 5 heating malfunction. Found gas valve not energizing. Replaced gas control valve, ignition assembly, and flame rod sensor. Tested all limit switches and verified proper operation. Unit heating normally.\n\nWORK ORDER: WO-86341",
+      "description_cleaned": "SERVICE PERFORMED: Roof-top unit 5 heating malfunction. Found gas valve not energizing. Replaced gas control valve, ignition assembly, and flame rod sensor. Tested all limit switches and verified proper operation. Unit heating normally.",
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.0,
+        "total_tech_hours": 0,
+        "labor_rate": 185.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Honeywell Gas Control Valve", "unit_price": 425.00},
+        {"item": "Ignition Module", "unit_price": 120.00},
+        {"item": "Flame Rod Sensor", "unit_price": 45.00}
+      ],
+      "extraction_confidence": 0.91,
+      "line_items": [
+        {"line": 1, "date": "2025-10-12", "activity": "Parts", "description": "Honeywell Gas Control Valve", "quantity": 1, "rate": 425.00, "amount": 425.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-10-12", "activity": "Parts", "description": "Ignition Module", "quantity": 1, "rate": 120.00, "amount": 120.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-10-12", "activity": "Parts", "description": "Flame Rod Sensor", "quantity": 1, "rate": 45.00, "amount": 45.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-10-12", "activity": "Labor-Repair", "description": "J. Chen, 2 hrs repair", "quantity": 2, "rate": 185.00, "amount": 370.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-10-12", "activity": "Trip Charge", "description": "Emergency service call", "quantity": 1, "rate": 250.00, "amount": 250.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 6, "date": "2025-10-12", "activity": "Diagnostic", "description": "Heating system diagnostic", "quantity": 1, "rate": 1130.00, "amount": 1130.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-005",
+      "invoice_num": "SUB-79102",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-09-05",
+      "service_date": "2025-09-03",
+      "amount": 1650.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-44890"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Condenser Fan Motor (1/3 HP), Fan Blade, Contactor\nLABOR: Dave Reeves, 2.0 hr, Labor-Repair\n\nISSUE: Walk-in freezer #1 — high head pressure alarm. Condenser unit cycling on high pressure cutout.\n\nCAUSE: Condenser fan motor failed (winding short). Condenser coil overheating due to no airflow.\nCORRECTION: Replaced condenser fan motor, blade, and contactor (pitted contacts). Washed condenser coil. Head pressure now 225 PSI, freezer holding -8°F.",
+      "description_cleaned": "ISSUE: Walk-in freezer #1 — high head pressure alarm. Condenser unit cycling on high pressure cutout. CAUSE: Condenser fan motor failed (winding short). Condenser coil overheating due to no airflow. CORRECTION: Replaced condenser fan motor, blade, and contactor (pitted contacts). Washed condenser coil. Head pressure now 225 PSI, freezer holding -8°F.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.0,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Condenser Fan Motor 1/3 HP", "unit_price": 210.00},
+        {"item": "Condenser Fan Blade 20in", "unit_price": 95.00},
+        {"item": "Contactor 2-pole 40A", "unit_price": 65.00}
+      ],
+      "extraction_confidence": 0.95,
+      "line_items": [
+        {"line": 1, "date": "2025-09-03", "activity": "Parts", "description": "Condenser Fan Motor 1/3 HP", "quantity": 1, "rate": 210.00, "amount": 210.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-09-03", "activity": "Parts", "description": "Condenser Fan Blade 20in", "quantity": 1, "rate": 95.00, "amount": 95.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-09-03", "activity": "Parts", "description": "Contactor 2-pole 40A", "quantity": 1, "rate": 65.00, "amount": 65.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-09-03", "activity": "Labor-Repair", "description": "Dave Reeves, 2.0 hr, Labor-Repair", "quantity": 2.0, "rate": 175.00, "amount": 350.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-09-03", "activity": "Trip Charge", "description": "Service call trip charge", "quantity": 1, "rate": 930.00, "amount": 930.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-006",
+      "invoice_num": "SUB-78432-R",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-08-26",
+      "service_date": "2025-08-10",
+      "amount": 1875.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-44521"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Evap Fan Motor, Cap, Blade\nLABOR: M. Torres, 2.5 hrs\n\nRepair walk-in cooler unit 3. Motor seized causing coil freeze-up. Replaced evaporator motor, capacitor, and fan blade. Confirmed proper operation, cooler at 36 degrees.",
+      "description_cleaned": "Repair walk-in cooler unit 3. Motor seized causing coil freeze-up. Replaced evaporator motor, capacitor, and fan blade. Confirmed proper operation, cooler at 36 degrees.",
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.5,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Evap Fan Motor", "unit_price": 285.00},
+        {"item": "Capacitor", "unit_price": 42.00},
+        {"item": "Fan Blade", "unit_price": 110.50}
+      ],
+      "extraction_confidence": 0.88,
+      "line_items": [
+        {"line": 1, "date": "2025-08-10", "activity": "Parts", "description": "Evap Fan Motor", "quantity": 1, "rate": 285.00, "amount": 285.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-08-10", "activity": "Parts", "description": "Capacitor", "quantity": 1, "rate": 42.00, "amount": 42.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-08-10", "activity": "Parts", "description": "Fan Blade", "quantity": 1, "rate": 110.50, "amount": 110.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-08-10", "activity": "Labor-Repair", "description": "M. Torres, 2.5 hrs", "quantity": 2.5, "rate": 175.00, "amount": 437.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-08-10", "activity": "Trip Charge", "description": "Trip charge", "quantity": 1, "rate": 1000.00, "amount": 1000.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-007",
+      "invoice_num": "PIN-20260115-A",
+      "vendor_raw": "Pinnacle Mechanical Inc.",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "2200 Lakeshore Dr, Chicago IL 60614",
+      "invoice_date": "2025-01-15",
+      "service_date": "2025-01-14",
+      "amount": 1890.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-87102"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Inducer Motor Assembly, Pressure Switch (dual), Gasket Set\nLABOR: James Chen, 2.5 hr, Labor-Repair\n\nISSUE: RTU #5 — lockout on ignition. Unit attempts ignition sequence but locks out after 3 tries. Pressure switch not closing.\n\nCAUSE: Inducer motor bearings worn — insufficient draft to close pressure switch. Motor pulling 4.2A (rated 2.8A). Pressure switch diaphragm also cracked (secondary).\nCORRECTION: Replaced inducer motor assembly, both pressure switches (redundant pair), and combustion chamber gaskets. Verified draft pressure -0.5\" WC. Ignition sequence successful on all 5 test cycles.",
+      "description_cleaned": "ISSUE: RTU #5 — lockout on ignition. Unit attempts ignition sequence but locks out after 3 tries. Pressure switch not closing. CAUSE: Inducer motor bearings worn — insufficient draft to close pressure switch. Motor pulling 4.2A (rated 2.8A). Pressure switch diaphragm also cracked. CORRECTION: Replaced inducer motor assembly, both pressure switches (redundant pair), and combustion chamber gaskets. Verified draft pressure -0.5\" WC. Ignition sequence successful on all 5 test cycles.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.5,
+        "total_tech_hours": 0,
+        "labor_rate": 185.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Inducer Motor Assembly", "unit_price": 380.00},
+        {"item": "Pressure Switch Dual", "unit_price": 95.00},
+        {"item": "Combustion Chamber Gasket Set", "unit_price": 52.50}
+      ],
+      "extraction_confidence": 0.94,
+      "line_items": [
+        {"line": 1, "date": "2025-01-14", "activity": "Parts", "description": "Inducer Motor Assembly", "quantity": 1, "rate": 380.00, "amount": 380.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-01-14", "activity": "Parts", "description": "Pressure Switch Dual", "quantity": 1, "rate": 95.00, "amount": 95.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-01-14", "activity": "Parts", "description": "Combustion Chamber Gasket Set", "quantity": 1, "rate": 52.50, "amount": 52.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-01-14", "activity": "Labor-Repair", "description": "James Chen, 2.5 hr, Labor-Repair", "quantity": 2.5, "rate": 185.00, "amount": 462.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-01-14", "activity": "Trip Charge", "description": "Emergency service call", "quantity": 1, "rate": 250.00, "amount": 250.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 6, "date": "2025-01-14", "activity": "Diagnostic", "description": "Combustion analysis and draft verification", "quantity": 1, "rate": 650.00, "amount": 650.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-008",
+      "invoice_num": "PIN-20260117-C",
+      "vendor_raw": "Pinnacle Mechanical Inc.",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "2200 Lakeshore Dr, Chicago IL 60614",
+      "invoice_date": "2025-01-17",
+      "service_date": "2025-01-14",
+      "amount": 1890.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-87102"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Draft Inducer Blower, Vacuum Switch, Gaskets\nLABOR: J. Chen, 2.5 hrs\n\nSERVICE: RTU-5 not firing. Draft inducer blower motor failed — not creating enough vacuum to satisfy pressure switch. Replaced draft inducer blower assembly and vacuum switch. Sealed combustion chamber with new gaskets. Unit firing and heating normally. All safeties verified.\n\nREF: WO-87102",
+      "description_cleaned": "SERVICE: RTU-5 not firing. Draft inducer blower motor failed — not creating enough vacuum to satisfy pressure switch. Replaced draft inducer blower assembly and vacuum switch. Sealed combustion chamber with new gaskets. Unit firing and heating normally. All safeties verified.",
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.5,
+        "total_tech_hours": 0,
+        "labor_rate": 185.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Draft Inducer Blower Assembly", "unit_price": 380.00},
+        {"item": "Vacuum Switch", "unit_price": 95.00},
+        {"item": "Gasket Set", "unit_price": 52.50}
+      ],
+      "extraction_confidence": 0.90,
+      "line_items": [
+        {"line": 1, "date": "2025-01-14", "activity": "Parts", "description": "Draft Inducer Blower Assembly", "quantity": 1, "rate": 380.00, "amount": 380.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-01-14", "activity": "Parts", "description": "Vacuum Switch", "quantity": 1, "rate": 95.00, "amount": 95.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-01-14", "activity": "Parts", "description": "Gasket Set", "quantity": 1, "rate": 52.50, "amount": 52.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-01-14", "activity": "Labor-Repair", "description": "J. Chen, 2.5 hrs", "quantity": 2.5, "rate": 185.00, "amount": 462.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-01-14", "activity": "Trip Charge", "description": "Emergency service call", "quantity": 1, "rate": 250.00, "amount": 250.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 6, "date": "2025-01-14", "activity": "Diagnostic", "description": "Heating diagnostic", "quantity": 1, "rate": 650.00, "amount": 650.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-009",
+      "invoice_num": "SUB-79108",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-09-09",
+      "service_date": "2025-09-03",
+      "amount": 1650.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-44890"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Outdoor fan motor, blade, relay\nLABOR: D. Reeves, 2 hr\n\nFreezer 1 condensing unit not running. Fan motor burned out, pulled high amps. Replaced condenser motor, fan blade, and contactor relay. Cleaned condenser coil and verified pressures. System operational, freezer back to setpoint.\n\nWO: WO-44890",
+      "description_cleaned": "Freezer 1 condensing unit not running. Fan motor burned out, pulled high amps. Replaced condenser motor, fan blade, and contactor relay. Cleaned condenser coil and verified pressures. System operational, freezer back to setpoint.",
+      "keyword_tags": {
+        "has_keyword_issue": false,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.0,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Outdoor Fan Motor", "unit_price": 210.00},
+        {"item": "Fan Blade", "unit_price": 95.00},
+        {"item": "Contactor Relay", "unit_price": 65.00}
+      ],
+      "extraction_confidence": 0.87,
+      "line_items": [
+        {"line": 1, "date": "2025-09-03", "activity": "Parts", "description": "Outdoor Fan Motor", "quantity": 1, "rate": 210.00, "amount": 210.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-09-03", "activity": "Parts", "description": "Fan Blade", "quantity": 1, "rate": 95.00, "amount": 95.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-09-03", "activity": "Parts", "description": "Contactor Relay", "quantity": 1, "rate": 65.00, "amount": 65.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-09-03", "activity": "Labor-Repair", "description": "D. Reeves, 2 hr", "quantity": 2.0, "rate": 175.00, "amount": 350.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-09-03", "activity": "Trip Charge", "description": "Trip charge", "quantity": 1, "rate": 930.00, "amount": 930.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-010",
+      "invoice_num": "PIN-20251125-A",
+      "vendor_raw": "Pinnacle Mechanical Inc.",
+      "vendor_normalized": "PINNACLE_MECHANICAL",
+      "site_id": "LAKE-2200",
+      "site_address": "2200 Lakeshore Dr, Chicago IL 60614",
+      "invoice_date": "2025-11-25",
+      "service_date": "2025-11-23",
+      "amount": 1980.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-86901"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Gas Valve (Honeywell VR8205A), Wiring Harness\nLABOR: James Chen, 1.5 hr, Labor-Repair\n\nISSUE: RTU #5 — no heat again. Gas valve not opening. Previous valve replaced 6 weeks ago (WO-86341).\n\nCAUSE: Replacement gas valve failed prematurely. Suspect voltage spike from building transformer damaged solenoid coil. Wiring harness showing signs of heat damage.\nCORRECTION: Replaced gas valve (same Honeywell VR8205A) and wiring harness from gas valve to control board. Recommended building electrician inspect transformer feeding RTU circuit. Heat cycle verified — holding steady.",
+      "description_cleaned": "ISSUE: RTU #5 — no heat again. Gas valve not opening. Previous valve replaced 6 weeks ago (WO-86341). CAUSE: Replacement gas valve failed prematurely. Suspect voltage spike from building transformer damaged solenoid coil. Wiring harness showing signs of heat damage. CORRECTION: Replaced gas valve (same Honeywell VR8205A) and wiring harness from gas valve to control board. Recommended building electrician inspect transformer feeding RTU circuit. Heat cycle verified — holding steady.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 1.5,
+        "total_tech_hours": 0,
+        "labor_rate": 185.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Gas Valve Honeywell VR8205A", "unit_price": 425.00},
+        {"item": "Wiring Harness Assembly", "unit_price": 180.00}
+      ],
+      "extraction_confidence": 0.93,
+      "line_items": [
+        {"line": 1, "date": "2025-11-23", "activity": "Parts", "description": "Gas Valve Honeywell VR8205A", "quantity": 1, "rate": 425.00, "amount": 425.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2025-11-23", "activity": "Parts", "description": "Wiring Harness Assembly", "quantity": 1, "rate": 180.00, "amount": 180.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2025-11-23", "activity": "Labor-Repair", "description": "James Chen, 1.5 hr, Labor-Repair", "quantity": 1.5, "rate": 185.00, "amount": 277.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2025-11-23", "activity": "Trip Charge", "description": "Service call", "quantity": 1, "rate": 250.00, "amount": 250.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2025-11-23", "activity": "Diagnostic", "description": "Electrical diagnostic and voltage testing", "quantity": 1, "rate": 847.50, "amount": 847.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-011",
+      "invoice_num": "SUB-80245",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2025-10-18",
+      "service_date": "2025-10-16",
+      "amount": 4250.00,
+      "status": "COMPLETE",
+      "customer_responsible": false,
+      "work_orders": ["WO-45320"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P1 Mechanical"
+      ],
+      "description_raw": "PARTS: Compressor (Copeland ZB21KCE-TFD), Filter Drier, Contactor, Refrigerant R-404A (12 lbs)\nLABOR: Mike Torres + Dave Reeves, 5.0 hr, Labor-Repair\n\nISSUE: Walk-in cooler #3 — compressor not starting. Unit completely down, product at risk.\n\nCAUSE: Compressor motor winding failure (grounded). Compressor tripping breaker on startup. Oil analysis shows acid contamination — likely from prior TXV debris event.\nCORRECTION: Replaced scroll compressor, liquid line filter drier (oversized for acid cleanup), and compressor contactor. Evacuated system, charged with 12 lbs R-404A. Running amps 9.8A (rated 10.2A). Cooler pulling down to 34°F. Recommend oil sample in 30 days to confirm acid cleared.",
+      "description_cleaned": "ISSUE: Walk-in cooler #3 — compressor not starting. Unit completely down, product at risk. CAUSE: Compressor motor winding failure (grounded). Compressor tripping breaker on startup. Oil analysis shows acid contamination — likely from prior TXV debris event. CORRECTION: Replaced scroll compressor, liquid line filter drier (oversized for acid cleanup), and compressor contactor. Evacuated system, charged with 12 lbs R-404A. Running amps 9.8A (rated 10.2A). Cooler pulling down to 34°F. Recommend oil sample in 30 days to confirm acid cleared.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 5.0,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Compressor Copeland ZB21KCE-TFD", "unit_price": 1850.00},
+        {"item": "Filter Drier Oversized", "unit_price": 145.00},
+        {"item": "Contactor 3-pole 50A", "unit_price": 85.00},
+        {"item": "Refrigerant R-404A (12 lbs)", "unit_price": 564.00}
+      ],
+      "extraction_confidence": 0.96,
+      "line_items": [
+        {"line": 1, "date": "2025-10-16", "activity": "Parts", "description": "Compressor Copeland ZB21KCE-TFD", "quantity": 1, "rate": 1850.00, "amount": 1850.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"},
+        {"line": 2, "date": "2025-10-16", "activity": "Parts", "description": "Filter Drier Oversized", "quantity": 1, "rate": 145.00, "amount": 145.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"},
+        {"line": 3, "date": "2025-10-16", "activity": "Parts", "description": "Contactor 3-pole 50A", "quantity": 1, "rate": 85.00, "amount": 85.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"},
+        {"line": 4, "date": "2025-10-16", "activity": "Parts", "description": "Refrigerant R-404A (12 lbs)", "quantity": 12, "rate": 47.00, "amount": 564.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"},
+        {"line": 5, "date": "2025-10-16", "activity": "Labor-Repair", "description": "Mike Torres + Dave Reeves, 5.0 hr", "quantity": 5, "rate": 175.00, "amount": 875.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"},
+        {"line": 6, "date": "2025-10-16", "activity": "Diagnostic", "description": "Oil analysis and acid test", "quantity": 1, "rate": 731.00, "amount": 731.00, "gl_code": "COGS Install Expense : Maintenance Expense - P1 Mechanical"}
+      ]
+    },
+    {
+      "invoice_id": "CUSTOM-012",
+      "invoice_num": "SUB-81890",
+      "vendor_raw": "Subtech HVAC Services LLC",
+      "vendor_normalized": "SUBTECH_HVAC",
+      "site_id": "BRED-1",
+      "site_address": "1200 Breeding Rd, Atlanta GA 30316",
+      "invoice_date": "2026-02-14",
+      "service_date": "2026-02-12",
+      "amount": 1875.00,
+      "status": "PENDING",
+      "customer_responsible": false,
+      "work_orders": ["WO-46102"],
+      "gl_codes_distinct": [
+        "COGS Install Expense : Maintenance Expense - P2 Mechanical"
+      ],
+      "description_raw": "PARTS: Evaporator Fan Motor (1/2 HP), Capacitor, Blade Assembly\nLABOR: Mike Torres, 2.5 hr, Labor-Repair\n\nISSUE: Walk-in cooler #3 — temperature rising, compressor short cycling. Same symptom pattern as August 2025 call.\n\nCAUSE: Evaporator fan motor failure — different failure mode this time (capacitor failed first, motor ran single-phase and overheated). Not related to prior repair; motor ran 6 months without issue.\nCORRECTION: Replaced evaporator fan motor, run capacitor, and fan blade (blade warped from heat). Verified airflow. Cooler holding 35°F. Note: recommend PM schedule for this unit — 3rd motor in 2 years.",
+      "description_cleaned": "ISSUE: Walk-in cooler #3 — temperature rising, compressor short cycling. Same symptom pattern as August 2025 call. CAUSE: Evaporator fan motor failure — different failure mode this time (capacitor failed first, motor ran single-phase and overheated). Not related to prior repair; motor ran 6 months without issue. CORRECTION: Replaced evaporator fan motor, run capacitor, and fan blade (blade warped from heat). Verified airflow. Cooler holding 35°F. Note: recommend PM schedule for this unit — 3rd motor in 2 years.",
+      "keyword_tags": {
+        "has_keyword_issue": true,
+        "has_keyword_revised": false
+      },
+      "labor_summary": {
+        "total_labor_hours": 2.5,
+        "total_tech_hours": 0,
+        "labor_rate": 175.0,
+        "tech_rate": null
+      },
+      "materials": [
+        {"item": "Evaporator Fan Motor 1/2 HP", "unit_price": 285.00},
+        {"item": "Run Capacitor 25/5 MFD", "unit_price": 42.00},
+        {"item": "Fan Blade Assembly 18in", "unit_price": 110.50}
+      ],
+      "extraction_confidence": 0.94,
+      "line_items": [
+        {"line": 1, "date": "2026-02-12", "activity": "Parts", "description": "Evaporator Fan Motor 1/2 HP", "quantity": 1, "rate": 285.00, "amount": 285.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 2, "date": "2026-02-12", "activity": "Parts", "description": "Run Capacitor 25/5 MFD", "quantity": 1, "rate": 42.00, "amount": 42.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 3, "date": "2026-02-12", "activity": "Parts", "description": "Fan Blade Assembly 18in", "quantity": 1, "rate": 110.50, "amount": 110.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 4, "date": "2026-02-12", "activity": "Labor-Repair", "description": "Mike Torres, 2.5 hr, Labor-Repair", "quantity": 2.5, "rate": 175.00, "amount": 437.50, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"},
+        {"line": 5, "date": "2026-02-12", "activity": "Trip Charge", "description": "Service call trip charge", "quantity": 1, "rate": 1000.00, "amount": 1000.00, "gl_code": "COGS Install Expense : Maintenance Expense - P2 Mechanical"}
+      ]
+    }
+  ]
+}
